@@ -15,6 +15,14 @@ The four editions share the topic order, core formulas, and bibliography. Downlo
 | 日本語 | [読む](https://github.com/miuchan/hott-sequent-duality/releases/latest/download/hott-sequent-ja.pdf) | [ja/](paper/editions/ja/) |
 | Esperanto | [Legi](https://github.com/miuchan/hott-sequent-duality/releases/latest/download/hott-sequent-eo.pdf) | [eo/](paper/editions/eo/) |
 
+Each edition presents the definitions, worked examples, and proof arguments in the relevant sections of the paper.
+
+## Citation and licenses
+
+Cite the English edition with the tag of the release you read. The recommended citation for the current public release is in [CITATION.cff](CITATION.cff).
+
+The original manuscript text and mathematical content in the Typst sources and PDFs are dedicated under [CC0 1.0 Universal](LICENSE-CC0). The Typst implementation, build scripts, and GitHub Actions workflow are licensed under the [MIT License](LICENSE).
+
 ## Mathematical results
 
 - **Simple types and fixed contexts.** The implicational calculus recovers the fixed-context categories and translation in the original Gentzen–Mints–Zucker theorem.
@@ -25,7 +33,7 @@ The four editions share the topic order, core formulas, and bibliography. Downlo
 
 ## Build the PDFs
 
-The editions were verified with **Typst 0.15.1**. They use built-in Latin and math fonts. For Chinese and Japanese, install a Simplified Chinese serif font and a Japanese serif font. The defaults are **Songti SC** and **Hiragino Mincho ProN** on macOS.
+The editions were verified with **Typst 0.15.1**. They use [clean-math-paper 0.2.8](https://typst.app/universe/package/clean-math-paper/). Typst needs network access to fetch the package and its dependencies on a cold cache. The editions use built-in Latin and math fonts. For Chinese and Japanese, install a Simplified Chinese serif font and a Japanese serif font. The defaults are **Songti SC** and **Hiragino Mincho ProN** on macOS.
 
 From the repository root, build all four PDFs into `output/pdf/`.
 
@@ -52,11 +60,12 @@ typst compile --input lang=zh paper/main.typ output/pdf/hott-sequent-zh.pdf
 
 For a single Chinese or Japanese build, use `--input "cjk=FONT NAME"` to choose a different font. Run `typst fonts` for the installed family names.
 
-The [GitHub Actions workflow](.github/workflows/paper.yml) builds the four editions on pushes to `main` and to `v*` tags. A successful tagged build publishes all four PDFs to the GitHub Release for that tag.
+To set the displayed paper date locally, use `PAPER_DATE=2026-11-28 ./scripts/build-paper.sh`, or pass `--input paper-date=2026-11-28` to `typst compile`. Use the `YYYY-MM-DD` format.
+
+The [GitHub Actions workflow](.github/workflows/paper.yml) builds the four editions on pushes to `main` and to `v*` tags. It uses the checked-out revision’s committer timestamp for PDF metadata and the corresponding calendar date in `Asia/Shanghai` for the displayed date. A successful tagged build publishes all four PDFs to the GitHub Release for that tag.
 
 ## Source layout
 
 - [paper/main.typ](paper/main.typ) selects the edition and is the entry point for all four PDFs.
-- [paper/editions/](paper/editions/) contains the topic files for each edition. Corresponding topics use matching labels.
-- [paper/shared/](paper/shared/) holds the layout, localized front matter, common notation, and shared mathematical displays. [paper/references.bib](paper/references.bib) supplies the bibliography.
-- [paper/supplement/main.typ](paper/supplement/main.typ) builds the mathematical supplement, which gives the full rule tables, typing checks, and derivations by topic. Compile it with `typst compile --root . paper/supplement/main.typ /tmp/hott-sequent-supplement.pdf`.
+- [paper/editions/](paper/editions/) keeps each translation's `front-matter.typ` alongside its section files. The editions follow the section order in [paper/main.typ](paper/main.typ).
+- [paper/layout.typ](paper/layout.typ) defines the shared Typst template settings and typography. [paper/math/](paper/math/) contains the shared notation and displayed formulas, and [paper/references.bib](paper/references.bib) supplies the bibliography.

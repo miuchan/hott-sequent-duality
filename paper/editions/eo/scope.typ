@@ -1,4 +1,4 @@
-#import "../../shared/notation.typ": *
+#import "../../math/notation.typ": *
 
 = Amplekso de la rezultoj <scope>
 

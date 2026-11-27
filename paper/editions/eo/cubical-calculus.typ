@@ -1,7 +1,9 @@
-#import "../../shared/notation.typ": *
-#import "../../shared/formulas.typ": cubicalResult, univalenceFormula
+#import "../../math/notation.typ": *
+#import "../../math/formulas.typ": cubicalResult, univalenceFormula
 
 = Kuba tipteorio kaj komputa unuvalenteco <cubical-calculus>
+
+En la kuba prezento oni povas enkonduki freŝan dimension aŭ limigi la kuntekston al faco. La logika traduko ankoraŭ legas maldekstran regulon kiel eliminon de la lasta variablo. Voja apliko montras kiel la ĉeftranĉo anstataŭigas dimension, kaj la Glue-kunmeto poste donas la paŝojn de la unuvalenta transporto.
 
 Fiksu apartan CCHM-stilan prezenton kun anotitaj terminoj. Ĝi havas De-Morganajn dimensiojn, faclimigojn kaj sistemojn, $Pi$ kun juĝa $eta$, $Sigma$ kun projekcioj kaj juĝa pareta leĝo, naturajn nombrojn, dependajn vojojn, Kan-kunmeton, Glue-tipojn, unu Russell-universon kaj la kuban cirklon. Malgrandaj tipoj estas fermitaj sub ĉi tiuj konstruoj kaj kongruaj sistemoj. La universo mem estas ĉirkaŭa tipo. Malgranda tipo aperas ankaŭ kiel tipo per la sama anotita esprimo. Ni uzas Path por vojoj. La opcia identectipo de CCHM §9.1, kiu havas markitan konstantan facon kaj striktan $J beta$, apartenas al alia etendo. Sekve la pli frua argumento per $J$ por la senfinia lokalizo estas aplikata al la aksioma teorio kaj ĝiaj HIT-etendoj. @cchm
 
@@ -10,6 +12,8 @@ Fiksu apartan CCHM-stilan prezenton kun anotitaj terminoj. Ĝi havas De-Morganaj
 La tri etendoj estas per termdeklaro $Gamma . A$, freŝa dimensio $Gamma . i$, kaj faclimigo $Gamma . phi$. La dimensioj sur la aro de nomoj $N_(Gamma)$ generas liberan De-Morganan algebron $bb(I)(N_(Gamma))$ kun $0,1,not r,r and s,r or s$. La facoj formas distribuan latison $bb(F)(N_(Gamma))$ kun apartaj atomoj $(i=0),(i=1)$ kaj rilato $(i=0) and (i=1)=0_(bb(F))$. La limigo $(r=1)$ estas la bildo de $r$ sub la latisa mapo kiu sendas $i$ al $(i=1)$ kaj $not i$ al $(i=0)$; metu $(r=0)=(not r=1)$. En la libera dimensialgebro la du pozitivaj kaj negativaj generatoroj restas apartaj antaŭ tiu facprojekcio.
 
 Kolektu la faclimigojn en konjunkcion $mu_(Gamma)$. Skribu ĝian finian disjunkcian normformon per nekonfliktaj kunmetoj de finpunktoj $alpha$. Du dimensioesprimoj estas egalaj en $Gamma$ se ili egalas en la libera algebro post ĉiu finpunkta specialigo $alpha$. Du facoj estas egalaj se $mu_(Gamma) and phi=mu_(Gamma) and psi$ en la faclatiso. Tio realigas la CCHM-kongruecon. Ĉe unu konjunkcio la dimensia kongrueco estas la kerno de finpunkta anstataŭigo, ĉe disjunkcio ĝi estas intersekco, kaj aldone limigi per nova faco signifas kunigi la du kongruecojn. La lasta aserto sekvas per distribuado en la kongrueca latiso; konfliktantaj finpunktoj donas la tutan kongruecon. @cchm
+
+Ekzemple sur la faco $(i=0) or (j=1)$ oni havas $i and not j=0$, ĉar sur ĉiu branĉo unu faktoro estas nula. La operacio $forall i$ lasas nur la branĉon $(j=1)$, kiu ne mencias $i$.
 
 Dimensia anstataŭigo $d$ sendas ĉiun celan nomon al esprimo en la fontaj nomoj, kun ago sur facoj per $(i=epsilon) mapsto (d(i)=epsilon)$. Ĝi estas permesita se $mu_(Delta)≤mu_(Gamma)[d]$. Por ĉiu fonta $alpha$, la normforma disjunkcio de la cela masko estas tiam tuta post la du anstataŭigoj. Iu cela konjunkcio estas tuta, ĉar la sola maksimuma disjunkcia komponanto de la supra faco estas la malplena konjunkcio. La eco $(r=epsilon)=1_(bb(F))$ devigas $r=epsilon$ en la libera dimensialgebro: por $epsilon=1$ latisa normformo devas enhavi la malplenan konjunkcion, kaj por $epsilon=0$ apliku la negacion. Tial $d$ post specialigo per $alpha$ realigas unu tutan celan finpunktan asignadon. Lokaj egalecoj do transportiĝas al la fonto. La sama argumento montras, ke la lokaj egalecoj povas esti kontrolataj sur facoj $phi_(k)$ kiuj kovras $Gamma$, nome $mu_(Gamma)≤⋁_(k) phi_(k)$. La malplena kovro estas la kazo $mu_(Gamma)=0_(bb(F))$.
 
@@ -151,4 +155,6 @@ Metu $T_(B)(y)=transp^(k) B y$. En $kan^(i) E[]a$ la ekstera subteno estas nula;
 
 #univalenceFormula
 
-Nula sistemo en ĉi tiu kalkulo estas legebla laŭ faclokeco. La formulo dependas de la eksplicita elekto $lineEquiv^(k) B$ ĉe la fina faco. Por kompari la rezulton kun $f(a)$, la plenigo de la konstanta familio donas $p_(x):Path B x (T_(B) x)$. Kun $b=f(a)$, kunmetu la inversojn de $p_(T_(B)(T_(B)(b)))}$, $p_(T_(B)(b))$ kaj $p_(b)$, en tiu ordo. La kunmeto iras de $T_(B)(T_(B)(T_(B)(b)))$ al $b$. Tio estas atesto de la transportkomputo kiel vojo. Se $h_(a)$ estas tiu vojo, $⟨j⟩lambda a . h_(a)(j)$ donas la funkcian vojon de la Apendico B. En la sekventa sintakso la sama kalkulo uzas la lokajn Glue-, fac-, projekciajn kaj Kan-regulojn; la atesto ekspansias laŭ la samaj kunmetoj kaj inversaj dimensioj.
+Nula sistemo en ĉi tiu kalkulo estas legebla laŭ faclokeco. La formulo dependas de la eksplicita elekto $lineEquiv^(k) B$ ĉe la fina faco. Por kompari la rezulton kun $f(a)$, la plenigo de la konstanta familio donas $p_(x):Path B x (T_(B) x)$. Kun $b=f(a)$, kunmetu la inversojn de $p_(T_(B)(T_(B)(b)))$, $p_(T_(B)(b))$ kaj $p_(b)$, en tiu ordo. La kunmeto iras de $T_(B)(T_(B)(T_(B)(b)))$ al $b$. Se $h_(a)$ estas tiu vojo, $⟨j⟩lambda a . h_(a)(j)$ donas la funkcian vojon de la Apendico B. En la sekventa sintakso la sama kalkulo uzas la lokajn Glue-, fac-, projekciajn kaj Kan-regulojn.
+
+Ekzemple se $B=bb(N)$ kaj $f(a)$ jam kalkuliĝis al $suc(0)$, ĉiu $T_(B)$ redonas $suc(0)$ per la kunmeta regulo ĉe la posteulo kaj poste ĉe nulo. Por ĝenerala $B$ la plenigo donas la ĵus konstruitan vojon.

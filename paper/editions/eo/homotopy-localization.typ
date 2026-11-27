@@ -1,7 +1,9 @@
-#import "../../shared/notation.typ": *
-#import "../../shared/formulas.typ": sectionEquivalence
+#import "../../math/notation.typ": *
+#import "../../math/formulas.typ": sectionEquivalence, sectionPullback
 
 = Homotopiaj lokalizoj kaj vojoj en la bildigaj spacoj <homotopy-localization>
+
+Ni unue difinas vojojn inter anstataŭigoj en la sintakso. Poste ni montras kiel la iteraciitaj identectipoj kun fiksitaj randoj kalkulas la vojospacojn post lokalizo.
 
 == Identecaj teleskopoj kaj malfortaj ekvivalentoj
 
@@ -19,7 +21,7 @@ $
 $
 Tiel oni ricevas $I_(Gamma)(f,g)$ por paralelaj anstataŭigoj $f,g:Delta arrow Gamma$. Ekzemple por $Gamma=(u:cal(U),a:El(u))$ ĝi unue postulas vojon $p:Id_(cal(U))(u,v)$ kaj poste vojon inter $tr_(El)(p,a)$ kaj $b$ en $El(v)$. La konstruo uzas nur etendojn, reindeksadon, $Pi$ kaj $Id$ kun $J$, do ambaŭ strikte inversaj tradukoj konservas ĝin. Teleskopa identeco kaj la parametrohava elimino estas tiuj uzataj ĉe Gambino–Garner kaj Kapulkin–Lumsdaine. @gambino-garner @kapulkin-lumsdaine
 
-Skribu $f∼_(h) g$ se la paro havas vojon en $P_(Gamma)$, aŭ ekvivalente striktan sekcion de $I_(Gamma)(f,g)$. Reflekso venas de $r_(Gamma)$. Inversigo kaj kunmeto sekvas el $J_(Gamma)$. Por kunmeti vojon de $s$ al $t$ kun vojo de $t$ al $z$, tenu $z$ kaj la duan vojon kiel postajn parametrojn, kaj prenu ĝin mem en la diagonalo. Antaŭkompono reindeksas la sekcion; por postkompono per $u:Gamma arrow Lambda$ apliku $J_(Gamma)$ kun celo $I_(Lambda)(u s,u t)$ kaj prenu reflekson en la diagonalo. Tio faras $∼_(h)$ kongrueco por komponado. En ĉiu propra kuntekstokategorio $cal(C)$ marku la sagojn $f$ kiuj havas inversan anstataŭigon ambaŭflanke ĝis $∼_(h)$. La tiel akirita larĝa subkategorio $W$ estas la inversa bildo de la izomorfioj en $cal(C)\/(∼_(h))$.
+Skribu $f∼_(h) g$ se la paro havas vojon en $P_(Gamma)$, aŭ ekvivalente striktan sekcion de $I_(Gamma)(f,g)$. Reflekso venas de $r_(Gamma)$. Inversigo kaj kunmeto sekvas el $J_(Gamma)$. Por kunmeti vojon de $s$ al $t$ kun vojo de $t$ al $z$, tenu $z$ kaj la duan vojon kiel postajn parametrojn, kaj prenu ĝin mem en la diagonalo. Antaŭkompono reindeksas la sekcion. Por postkompono per $u:Gamma arrow Lambda$ apliku $J_(Gamma)$ kun celo $I_(Lambda)(u s,u t)$ kaj prenu reflekson en la diagonalo. Tio faras $∼_(h)$ kongrueco por komponado. En ĉiu propra kuntekstokategorio $cal(C)$ marku la sagojn $f$ kiuj havas inversan anstataŭigon ambaŭflanke ĝis $∼_(h)$. La tiel akirita larĝa subkategorio $W$ estas la inversa bildo de la izomorfioj en $cal(C)\/(∼_(h))$.
 
 La projekcio $s_(Gamma)$ estas homotopia inverso de $r_(Gamma)$. La alia inversa komponaĵo sekvas per $J_(Gamma)$ kun celo $I_(P_(Gamma))(r_(Gamma) s_(Gamma),Idmap)$, kies diagonalo estas reflekso. Ĉiu funktoro renversanta $W$ do identigas $s_(Gamma),t_(Gamma)$, ĉar ambaŭ kunigitaj kun $r_(Gamma)$ donas identecon kaj la bildo de $r_(Gamma)$ estas inversigebla. Tia funktoro identigas ĉiujn $∼_(h)$-parojn. La kvocienta funktoro mem renversas $W$, do la ordinara lokalizo estas precize ĉi tiu homotopia kvociento.
 
@@ -38,7 +40,9 @@ $
   x mapsto (x,f(x),refl_(f(x)))
     :X arrow (x:X,\ y:Y,\ p:I_(Y)(f(x),y)),
 $
-kies dua faktoro forgesas $x,p$. La unua havas la maldekstran levon kontraŭ unudeklara projekcio, kaj do ankaŭ kontraŭ ties komponoj kaj izomorfaj prezentoj. Ilia Propozicio 14 stabiligas ĝin kaj la tutan maldekstran klason sub tirreeno laŭ dependaj projekcioj. La uzata sintaksa hipotezo estas la refleksa $J$ kun posta teleskopo de parametroj, kiun ni ĵus derivas per $Pi$-abstraktado. @gambino-garner
+kies dua faktoro forgesas $x,p$. La unua havas la maldekstran levon kontraŭ unudeklara projekcio, kaj do ankaŭ kontraŭ ties komponoj kaj izomorfaj prezentoj. La uzata sintaksa hipotezo estas la refleksa $J$ kun posta teleskopo de parametroj, kiun ni ĵus derivas per $Pi$-abstraktado. @gambino-garner
+
+Por kontroli stabilecon de la maldekstra klaso, tiru reen anodinan sagon $i:Y arrow B$ laŭ $B . A arrow B$. Testu la novan sagon $i^+:Y . A[i] arrow B . A$ kontraŭ unudeklara projekcio. Post tirreeno de la cela tipo $C$ al $B . A$, la problemo estas etendi donitan terminon de $Y . A[i]$ al $B . A$. Abstraktu la terminon laŭ la variablo de $A[i]$ kaj uzu la levon de $i$ por la tipo $Pi_(a:A) C$ sur $B$. Apliku la etenditan funkcion al la ĝenerala variablo $a$. Per $Pi beta$ la limigo estas la donita termino. Ripetu por ĉiu deklaro de la teleskopo.
 
 Por fibracio $E=B . Theta arrow B$, la sama konstruo sur la sufikso kun fiksa prefikso $B$ donas relativan vojo-objekton
 $
@@ -52,7 +56,7 @@ $
 $
 por ĉiu tirreeno laŭ fibracio, kaj ĝi konservas la finan objekton. La sama aserto validas en la Rezk-prezentata lokalizo per ĝia universala eco. @cisinski
 
-== Derivitaj sekcioj en ĉiuj finiaj dimensioj
+== La derivita sekcia teoremo <derived-section-theorem>
 
 Fiksu $u:X arrow B$, projekcion $p:E arrow B$, kaj $a,b:X arrow E$ kun $p a=p b=u$. Skribu $M=Map_(cal(Q)_(slash overline(B)))(overline(u),overline(p))$. La du striktaj trianguloj difinas la punktojn $overline(a),overline(b)$ en $M$. Por dependa projekcio $q:D arrow X$, la derivita sekcia spaco estas $Sect^(infinity)_(X)(D)=Map_(cal(Q)_(slash overline(X)))(Idmap_(overline(X)),overline(q))$.
 
@@ -60,13 +64,18 @@ Fiksu $u:X arrow B$, projekcion $p:E arrow B$, kaj $a,b:X arrow E$ kun $p a=p b=
 
 #sectionEquivalence
 
+La kvadrato, kiu difinas $D_(a,b)$, estas strikta retrotiraĵo en la sintakso.
+#sectionPullback
+
 *Pruvo.* La antaŭa tirreena rezulto identigas $overline(E times_(B) E)$ kun la produkto en la tranĉaĵo super $overline(B)$, kaj $(a,b)$ tiras reen la projekcion $P^(B)_(E) arrow E times_(B) E$. La relativan reflekson la lokalizo faras ekvivalento, do la lokalizita du-fina sago prezentas la diagonalon de $overline(p)$ en tiu tranĉaĵo. Apliku $Map(overline(u),-)$ al la tirreena kvadrato. Ĝi donas homotopian tirreenon de spacoj super $M times M$, kun maldekstra bazo $Map(overline(u),overline(u))$. Prenu la homotopian fibron ĉe ties identeca punkto. Tiu punkto estas sendita al $(overline(a),overline(b))$, do dekstre estas ĝia vojospaco. Maldekstre la duobla tranĉaĵo estas la tranĉaĵo super $overline(X)$, kio donas la derivitan sekcian spacon. Por $v:X' arrow X$ la sama tirreeno reindeksas la teleskopon al $I_(E\/B)(a v,b v)$ kaj la vojon per antaŭkompono kun $overline(v)$. $square$
+
+== Iteracio kun fiksitaj randoj
 
 Por la iteracio komencu per $D_(0)=X times_(B) E$, $M_(0)=M$. Elektu du striktajn sekciojn $a_(n),b_(n)$ de $D_(n) arrow X$. Difinu
 $
   D_(n+1) &= X . I_(D_(n)\/X)(a_(n),b_(n)), \
   M_(n+1) &= Path_(M_(n))(tilde(a)_(n),tilde(b)_(n)),
 $
-kie la tildoj estas la respondaj punktoj sub la antaŭa ekvivalento. La baza tirreena komparo donas $M_(0)≃Sect^(infinity)_(X)(D_(0))$. Ĉiu sekva paŝo estas la teoremo aplikita kun bazo $X$, do $M_(n)≃Sect^(infinity)_(X)(D_(n))$ por ĉiu finia serio de fiksitaj randoj. Kun unudeklara celo la unua sekcio estas $p:Id_(A)(f,g)$, la dua estas $alpha:Id_(Id_(A)(f,g))(p,q)$, kaj tiel plu. Kun pluraj deklaroj la relativa teleskopa regulo donas la saman priskribon komponanto post komponanto.
+kie la tildoj estas la respondaj punktoj sub la antaŭa ekvivalento. La baza tirreena komparo donas $M_(0)≃Sect^(infinity)_(X)(D_(0))$. Ĉiu sekva paŝo aplikas @derived-section-theorem kun bazo $X$ kaj bazmapo $Idmap_(X)$. Ĉar $D_(n+1) arrow X$ denove estas dependa projekcio, $M_(n)≃Sect^(infinity)_(X)(D_(n))$ por ĉiu finia serio de fiksitaj randoj. Por $B=1$ kaj $E=(z:A)$ la nula sekcio estas termino de $A$ en $X$. Elektu du tiajn terminojn $f,g$. En la unua grado sekcio estas $p:Id_(A)(f,g)$. Elektu tie $p,q$. En la dua grado sekcio estas $alpha:Id_(Id_(A)(f,g))(p,q)$, ankoraŭ en $X$. Kun pluraj deklaroj la relativa teleskopa regulo donas la saman priskribon komponanto post komponanto.
 
 La komponantoj $pi_(0) M_(n)$ estas la striktaj sekcioj de $D_(n) arrow X$ modulo relativa teleskopa homotopio. Por vidi tion, prenu la plenan fibracian subtranĉaĵon de $cal(C) slash X$. Ĝi heredas la tribstrukturon. La maldekstra leva klaso tie koincidas kun la klaso de la ĉirkaŭa kategorio, ĉar oni povas tiri reen ajnan levproblemon al la cela objekto, igante ĝiajn du koncernajn objektojn fibraj super $X$. Ĉiu triviala fibracio havas sekcion, kaj sekcio estas aŭtomate super $X$. La malfortaj ekvivalentoj do estas la relativaj homotopiaj ekvivalentoj. Teoremo 7.5.18 kaj Korolario 7.6.13 de Cisinski identigas la lokalizon de tiu fibracia subtranĉaĵo kun $cal(Q)_(slash overline(X))$. Reapliku tie la pruvon pri la ordinara homotopia kvociento, nun kun relativa $r,s,t$. La Hom-aro el $Idmap_(X)$ al $D_(n) arrow X$ estas ĝuste la sekcia kvociento. Elektante la saman bazan sekcion kiel ambaŭ finojn kaj poste la iteraciitajn refleksojn, oni ricevas reprezenton de la elementoj de $pi_(n)(M)$. Ĉiuj konstruoj estas konservataj de la strikta CwF-izomorfio, do ankaŭ la komparoj kun la Rezk-fibroj. @kapulkin-szumilo @cisinski

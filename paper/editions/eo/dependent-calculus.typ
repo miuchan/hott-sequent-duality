@@ -1,5 +1,5 @@
-#import "../../shared/notation.typ": *
-#import "../../shared/formulas.typ": cwfResult, headTranslations, headRoundtrip
+#import "../../math/notation.typ": *
+#import "../../math/formulas.typ": cwfResult, headTranslations, headRoundtrip
 
 = Dependa sintakso kun identectipoj kaj unuvalenteco <dependent-calculus>
 
@@ -42,6 +42,8 @@ La sekventa flanko havas proprajn formadojn, dekstrajn regulojn, universo-kodojn
 - Por $Sigma(A,B)$ kun motivo $C$ kaj branĉo $d:C[m]$ en $Gamma . A . B$, la rezulto estas ĝuste $C$ en la etendo per la sumtipo.
 - Por $Id_(A)(a,b)$ kun motivo $C$ en $Theta(A)$ kaj branĉo $d:C[r_(A)]$, la rezulto estas $C[delta_(a,b)]$ kun $delta_(a,b)=⟨pi,a[pi],b[pi],q⟩$.
 
+Ekzemple, estu $B$ familio super $x:A$, kaj estu $a:A$ en la baza kunteksto. La maldekstra kapo por $Pi$ uzas freŝan hipotezon $f:Pi_(x:A) B(x)$ kaj pruvas $B(a)$ malfortigitan laŭ la projekcio kiu forgesas $f$. Se la baza kunteksto enhavas termon $u$ de tiu funkcia tipo, tranĉo laŭ $s_(u)$ donas pruvon de $B(a)$ en la baza kunteksto. Tio estas la dependa apliko $u(a)$ en la termosintakso.
+
 Al $H_(D)$ eblas aldoni daŭrigan pruvon $k:K$ en $Gamma . P_(D) . R_(D)$, kun loka ekspansio $L_(D)(k)∼k[s_(H_(D))]$. Ĝia tipo estas $K[s_(H_(D))]$. Formadoj, dekstraj reguloj kaj kodoj interŝanĝiĝas kun bazaj strukturaj paŝoj. Parametro en dependa etendo laŭiras la levon de la paŝo. La ĉefa interŝanĝo estas
 $
   H_(D)[rho^(+P_(D))]∼H_(D[rho]).
@@ -58,7 +60,7 @@ $
   H_(D_(Sigma))[s_(pair(a,b))] &∼ d[⟨Idmap,a,b⟩], \
   H_(D_(Id))[s_(refl_(a))] &∼ d[s_(a)] quad "ĉe" (a,a).
 $
-En la tria linio $delta_(a,a) compose s_(refl_(a))∼r_(A) compose s_(a)$ donas la saman rezulttipon. Por $Pi$ aldoniĝas la funkcia $eta$-ekspansio per derivita apliko. La universo havas la tri lokajn malkodajn leĝojn. La fermita aksiomo havas la tipon supre skribitan kun la ĉi-flankaj derivitaj eliminoj.
+En la unua linio la korpo $b:B$ estas en $Gamma . A$. En la dua, $a:A$ kaj $b:B[s_(a)]$ estas en $Gamma$, kaj $⟨Idmap,a,b⟩$ aldonas tiujn du komponantojn laŭorde. En la tria la du randoj estas juĝe egalaj. Post konverto, $delta_(a,a) compose s_(refl_(a))∼r_(A) compose s_(a)$ donas la saman rezulttipon. Por $Pi$ aldoniĝas la funkcia $eta$-ekspansio per derivita apliko. La universo havas la tri lokajn malkodajn leĝojn. La fermita aksiomo havas la tipon supre skribitan kun la ĉi-flankaj derivitaj eliminoj.
 
 == Strikta komparo kaj provegaleco
 
@@ -72,7 +74,14 @@ La kategorio kun familioj (CwF) de ĉiu flanko estas la kvociento laŭ la propra
 
 La bildo de la kapo havas la postulatan tipon. Ekzemple por identeco la aplikita motivo laŭ la tri novaj komponantoj havas precize la indekson $F(delta_(a,b))$. Tranĉante per $s_(F(u))$ oni reakiras $F(D)$ kaj la ĉefan termon $F(u)$, ĉar $pi compose s_(F(u))=Idmap$ kaj la lasta komponanto estas $F(u)$. Ĉiuj ĉeftranĉoj do legiĝas kiel la respektivaj komputoj. La interŝanĝoj trairas ĉiujn parametrojn laŭ la koncernaj levoj. La daŭriga regulo legiĝas kiel anstataŭigo de la ĝenerala eliminrezulto. La fermita aksiomo jam havas la saman tipon post traduko de ĝia senaksioma tipoesprimo.
 
-$G$ legas variablojn per la projekcioj al iliaj deklaroj, strukturan opolon per rekonstruo, kaj ĉiun termoflankan eliminon kiel $E_(D)(u)$. La levointerŝanĝo kaj la du komponantoj de $s_(u) compose rho$ pruvas $E_(D)(u)[rho]∼E_(D[rho])(u[rho])$. La interŝanĝoj por aliaj konstruoj same etendiĝas de bazaj paŝoj al iliaj komponoj. Per indukto sur esprimo, kun levo ĉe ĉiu ligilo, rezultas
+$G$ legas variablojn per la projekcioj al iliaj deklaroj, strukturan opolon per rekonstruo, kaj ĉiun termoflankan eliminon kiel $E_(D)(u)$. Unue la du komponantoj movas $s_(u)$ trans $rho$. Poste la kapinterŝanĝo movas la levon tra $H_(D)$.
+$
+  E_(D)(u)[rho]
+    &∼ H_(D)[s_(u) compose rho] \
+    &∼ H_(D)[rho^(+P_(D))][s_(u[rho])] \
+    &∼ E_(D[rho])(u[rho]).
+$
+La interŝanĝoj por aliaj konstruoj same etendiĝas de bazaj paŝoj al iliaj komponoj. Por tipo aŭ termo $X$ en $Gamma$ kaj $sigma:Delta arrow Gamma$, apliku samtempan indukton pri tipado, juĝa egaleco kaj anstataŭigaj opoloj. Ĉe ligilo kun tipo $A$, la indukta hipotezo pri $A$ akordigas la fontajn tipojn. La du komponantoj tiam donas $G(sigma^(+A))∼G(sigma)^(+G(A))$. Konverto uzas la induktan hipotezon pri la egaleco de la koncernaj tipoj. Tiel rezultas
 $
   G(X[sigma])∼G(X)[G(sigma)].
 $

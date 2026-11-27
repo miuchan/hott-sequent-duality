@@ -1,7 +1,9 @@
-#import "../../shared/notation.typ": *
-#import "../../shared/formulas.typ": sphereTower
+#import "../../math/notation.typ": *
+#import "../../math/formulas.typ": sphereTower
 
 = Pli altaj induktaj tipoj <higher-inductive-types>
+
+Ankaŭ ĉe pli alta indukta tipo la ĉefa termo elektas la fibron de la motivo en kiu finiĝas la elimino. Juĝa komputo ĉe punkto fariĝas ĉeftranĉo. Propozicia komputo ĉe vojo estas atestata per termo de identectipo. En la cirkla ekzemplo la punkta komputo ĝustigas ambaŭ finojn de la vojo-atesto.
 
 == Cirklo kaj ĝenerala etendoteoremo
 
@@ -58,6 +60,8 @@ por la rekonstruita $i_(A)'$. La mapoj el $Gamma . S$ kondutas analoge. La motiv
 Por bazita $A,a$ metu $Omega_(0)=A$ kaj $r_(0)=a$. Por familio $C$ kun elektita $b$ ĉe $a$, metu $K_(0)=C$ kaj $b_(0)=b$. La du turoj estas la jenaj.
 
 #sphereTower
+
+La unua familio $K_(1)(p)$ estas la tipo de dependaj vojoj de $b$ al si mem super la buklo $p$. Ĉe la sekva nivelo la bazpunkto estas $r_(1)=refl_(a)$ kaj la transportata termo $b_(1)=refl_(b)$ mem estas vojo.
 
 La dua reflekso estas konvertita per la reflekso-komputo de transporto. Se $h:C$ estas sekcio kun $h(a) equiv b$, metu $h_(0)=h$ kaj $h_(k+1)(p)=apd_(h_(k))(p)$. La finoj de la ago konvertiĝas per $h_(k)(r_(k)) equiv b_(k)$, kaj sur reflekso oni ricevas $b_(k+1)$ juĝe. Tio samtempe pruvas la tipon kaj la bazpunktan komputon de ĉiuj novaj sekcioj. La turo reindeksiĝas strikte, ĉar ĝiaj ĉiuj paŝoj konsistas el identectipo, reflekso, transporto per $J$ kaj strukturaj operacioj.
 

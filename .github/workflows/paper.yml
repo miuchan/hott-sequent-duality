@@ -39,7 +39,9 @@ jobs:
         run: |
           typst fonts | grep -Fx "$FONT_ZH"
           typst fonts | grep -Fx "$FONT_JA"
-          SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)" ./scripts/build-paper.sh
+          revision_timestamp="$(git show -s --format=%ct HEAD)"
+          paper_date="$(TZ=Asia/Shanghai date --date="@$revision_timestamp" +%F)"
+          SOURCE_DATE_EPOCH="$revision_timestamp" PAPER_DATE="$paper_date" ./scripts/build-paper.sh
 
       - name: Save the PDFs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

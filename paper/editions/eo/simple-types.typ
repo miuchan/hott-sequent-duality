@@ -1,4 +1,4 @@
-#import "../../shared/notation.typ": *
+#import "../../math/notation.typ": *
 
 = La simplatipa bazo kaj la GMZ-izomorfio <simple-types>
 
@@ -18,6 +18,8 @@ $
   quad
   lambda E(f[pi_(A)],q_(A))∼ f.
 $
+
+En ĉeftranĉo oni plenigas la hipotezon uzatan de la maldekstra regulo per pruvo konstruita de la responda dekstra regulo. Ekzemple, en kunteksto $a:A$ kun freŝa hipotezo $f:A arrow A$, la maldekstra kapo aplikas $f$ al $a$. Se oni tranĉas la identecon $lambda x . x$ en la lokon de $f$, la unua ekvacio donas $a$. La dua ekvacio reakiras funkcion per malfortigo, apliko al freŝa variablo kaj posta abstraktado.
 
 La traduko $F$ legas strukturajn sagojn kiel opolojn kaj plenumas la reindeksadojn. Ĝi sendas $H_(a)$ al $app(q,a[pi])$ kaj sekve $E(f,a)$ al $app(F(f),F(a))$. La ĉeftranĉo kaj la ekspansio fariĝas $beta$ kaj $eta$. La inversa traduko $G$ legas variablon per projekcioj, rekonstruas opolon per parigo kaj legas aplikon per $E$. Komparante la du komponantojn de $s_(f) compose rho$ kaj $rho^(+(A arrow B)) compose s_(f[rho])$, oni ricevas
 $

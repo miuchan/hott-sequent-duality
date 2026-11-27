@@ -1,4 +1,4 @@
-#import "notation.typ": *
+#import "notation.typ": Id, Path, Sect, eqToPath, refl, tr, transp
 
 // Named displays are included once per edition. Labels follow the mathematical
 // statements, so prose can change without changing the equations themselves.
@@ -23,6 +23,16 @@
   $ Sect^(infinity)_(X)(D_(a,b)) ≃ Path_(M)(overline(a),overline(b)),
     quad D_(a,b) = X times_(E times_(B) E) P^(B)_(E). $ <eq-sections>
 ]
+
+#let sectionPullback = align(center, block(breakable: false, grid(
+  columns: (auto, auto, auto, auto),
+  align: center + horizon,
+  column-gutter: 0.5em,
+  row-gutter: 0.24em,
+  $D_(a,b)$, $arrow.r.long$, $P^(B)_(E)$, [],
+  $arrow.b$, [], $arrow.b$, $(s,t)$,
+  $X$, $attach(arrow.r.long, t: (a,b))$, $E times_(B) E$, [],
+)))
 
 #let sphereTower = [
   $ Omega_(k+1) &= Id_(Omega_(k))(r_(k),r_(k)),

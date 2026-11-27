@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the English edition and use the version you consulted."
+title: "Homotopy Type Theory and Dependent Sequent Calculus"
+type: software
+authors:
+  - family-names: Amamiya
+    given-names: Miu
+repository-code: https://github.com/miuchan/hott-sequent-duality
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Homotopy Type Theory and Dependent Sequent Calculus"
+  authors:
+    - family-names: Amamiya
+      given-names: Miu
+  version: "0.2.1"
+  year: 2026
+  url: https://github.com/miuchan/hott-sequent-duality/releases/download/v0.2.1/hott-sequent.pdf

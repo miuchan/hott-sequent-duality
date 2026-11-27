@@ -1,4 +1,4 @@
-#import "../../shared/notation.typ": *
+#import "../../math/notation.typ": *
 
 = 結論と適用範囲 <scope>
 

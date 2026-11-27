@@ -1,0 +1,3 @@
+= Scope <scope>
+
+The results compare the specified syntax quotients, their selected relative localizations, and fixed-boundary derived section spaces. The higher inductive results use the listed signatures and their stated point and higher computations. The cubical operational comparison supplies a terminating administrative strategy and a simulation of the selected computation rules. Global cut elimination, confluence, and normalization of the resulting sequent reductions would require separate proofs. Sterling and Angiuli give a normalization theorem for a specified Cartesian cubical theory. @sterling-angiuli

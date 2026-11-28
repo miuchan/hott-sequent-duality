@@ -1,0 +1,15 @@
+== Transporto de konstruilaj strukturoj sur fiksa portanto <hit-structure-fibration>
+
+Fiksu unuforme komponatan familion $H arrow B$ kaj la kontrolitan ordigitan signaturon de @hit-cubical-extraction. Ĉe kubo $K$, $cal(C)(K)$ estas la elektoj de unuforma kompono por $H times K arrow B times K$, inkluzive skatolojn kun varia $K$-parametro. $cal(A)(K)$ aldonas la konstruilajn operaciojn kun iliaj randaj ekvacioj. Retiro laŭ kubaj anstataŭigoj donas antaŭfaskan mapon $p:cal(A) arrow cal(C)$. Datumoj sur faco estas kongruaj datumoj laŭ ĉiuj kubaj mapoj kiuj faktoriĝas tra ĝi. @cchm
+
+*Teoremo.* $p$ havas unuforman CCHM-komponon. Linio de komponaj elektoj, komenca algebro kaj kongrua parta linio de algebroj etendiĝas al tuta linio de algebroj super la donita elekto. La randlingvo rajtas uzi komponon de $H$.
+
+*Pruvo.* Estu $q$ la kompona linio super $K$ en nova dimensio $s$, $psi$ la ekstera faco kaj $c^0,c^psi$ la komencaj kaj partaj datumoj. Por plenigi elirojn uzu la fiksan originan komponon de $H arrow B$. Procedu laŭ la konstruila ordo. Sur kubo $L arrow K$ prenu argumentaron de la kuranta konstruilo. Tenu ĝiajn eksterajn kaj rekursiajn datumojn kaj ĝiajn originajn dimensiajn argumentojn konstantaj en $s$. Tial la rezulta indekso kaj la kunigo $phi$ de la preskribitaj facoj venas de $L$.
+
+Sur $phi$ taksu la preskribitan randon per $q$ kaj la jam konstruitaj pli fruaj operacioj. Ĉiu kompona apero uzas $q$ en sia propra kunteksto. La kontrolitaj randekvacioj validas laŭ la pli fruaj operacioj kaj unuformeco de kompono. Sur $psi$ preskribu la flankon de $c^psi$. La du flankoj egalas sur $phi and psi$, ĉar la pli fruaj operacioj kaj kompono restriktiĝas al la donita parta algebro. Ĉe $s=0$ ambaŭ kongruas kun la konstruila valoro en $c^0$. Plenigu de tiu valoro kun la flankoj sur $phi or psi$ per la fiksa portanto. La plenigo plenumas la randon sur $phi$ kaj reakiras la donitan partan kaj komencan valoron. Ĝi do provizas la operacion bezonatan por la sekva deklaro, sen uzi la kurantan konstruilon en ĝia propra rando. @cchm
+
+Ĉe ĝeneraligita punkto de $K times I_c$ formu la plenigon laŭ ĝia $L arrow K$-komponanto kaj taksu ĉe ĝia $s$-esprimo. Pli posta restrikto donas la saman plenigon kun la restriktita esprimo, per unuformeco kaj natura randtaksado. La konstruo estas do natura kaj la supra fino donas la postulatan komponon. Nur la argumentoj de la elira plenigo restas konstantaj en la ekstra dimensio. La kompona elekto $q$ ankoraŭ traktas variajn parametrajn liniojn. $square$
+
+Ekzemple linia konstruilo povas kunigi punkton $a$ kun ĝia malplenflanka kompono. La dua rando varias laŭ $q$, kaj la elira plenigo plenumas ĝin ekzakte ĉe ĉiu stadio.
+
+La parta etendo de @cubical-kan-decomposition kunigas du komponajn elektojn per linio. Transporto laŭ tiu linio en la fibrado $p$ kaj transporto laŭ ĝia inverso donas homotopian ekvivalentecon de la spaco de konstruilaj strukturoj ĉe la du elektoj. Tio koncernas fiksan portanton. Komparo de malsamaj portantoj kaj ilia komenceco sub parametra retiro ankoraŭ estas aparta. @cchm

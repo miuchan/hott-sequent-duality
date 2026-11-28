@@ -1,6 +1,6 @@
 # Homotopy Type Theory and Dependent Sequent Calculus
 
-The paper proves a strict isomorphism between the syntactic categories with families of a dependent sequent calculus and a specified axiomatic HoTT. Local proof transformations characterize judgmental equality. The comparison extends to higher localizations, selected higher inductive types, and a specified CCHM-style cubical calculus.
+The paper proves a strict isomorphism between the syntactic categories with families of a dependent sequent calculus and a specified axiomatic HoTT. Local proof transformations characterize judgmental equality. The comparison extends to higher localizations, general higher inductive-inductive signatures in a specified language, and a CCHM-style cubical calculus.
 
 本文证明依赖相继式演算与指定 HoTT 之间的严格语法同构，并研究局部化后的映射空间、高阶归纳类型和立方演算中的单价运输。
 
@@ -19,7 +19,7 @@ Each edition presents the definitions, worked examples, and proof arguments in t
 
 ## Citation and licenses
 
-Cite the English edition with the tag of the release you read. The recommended citation for the current public release is in [CITATION.cff](CITATION.cff).
+Cite the English main edition with the tag of the release you read. The pinned citation is in [CITATION.cff](CITATION.cff).
 
 The original manuscript text and mathematical content in the Typst sources and PDFs are dedicated under [CC0 1.0 Universal](LICENSE-CC0). The Typst implementation, build scripts, and GitHub Actions workflow are licensed under the [MIT License](LICENSE).
 
@@ -28,8 +28,8 @@ The original manuscript text and mathematical content in the Typst sources and P
 - **Simple types and fixed contexts.** The implicational calculus recovers the fixed-context categories and translation in the original Gentzen–Mints–Zucker theorem.
 - **Dependent types and axiomatic univalence.** Explicit cuts and dependent left rules give a strict isomorphism preserving dependent products, dependent sums, identity types with path induction, and a Tarski universe with its univalence axiom.
 - **Higher localization and mapping spaces.** The Rezk model gives the localization comparison. Derived sections of identity telescopes compute iterated path spaces with fixed boundaries in the localized mapping spaces.
-- **Higher inductive types.** The isomorphism extends to the circle, finite directed graphs, parameterized homotopy pushouts, and finite positive-dimensional spheres.
-- **Cubical type theory.** The CCHM-style comparison preserves faces, Kan composition, Glue, and the cubical circle. It includes terminating structural preparation, simulation of the specified computation rules, and an explicit transport computation for the chosen univalence path. Strong normalization and unrestricted cut elimination require further reduction arguments.
+- **Higher inductive types.** The compiler handles well-formed Kaposi–Kovács signatures and an ordered language of indexed cubical cells. The latter has fixed-slice initial algebras and boundary normalization relative to the external data. Unique terminal lifts characterize universal strict stability of those initial algebras among uniformly compositional parameter maps. Constructor structures transport with exact boundaries on specified carrier lines and to dependent products when each boundary composition fixes the external parameter. General parameter change still requires an initiality comparison.
+- **Cubical type theory.** The CCHM-style comparison preserves faces, Kan composition, Glue, and the cubical circle. The raw directed relation has irreducible cuts, unjoinable peaks, and infinite reductions. The revised calculus uses chart descent, decidable guard comparison, ranked Kan data, and structural casts between compared type views. Universe-free derivations have finite type skeletons and chartwise inversion of judgmental type equality. For the common Huber fragment, computable instances admit ranked type inspection with a Russell universe. Coherent finite readback for every typed judgment of the full signature remains to be constructed.
 
 ## Build the PDFs
 

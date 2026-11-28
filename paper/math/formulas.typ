@@ -1,4 +1,4 @@
-#import "notation.typ": Id, Path, Sect, eqToPath, refl, tr, transp
+#import "notation.typ": Id, Path, Sect, Sys, app, eqToPath, refl, tr, transp
 
 // Named displays are included once per edition. Labels follow the mathematical
 // statements, so prose can change without changing the equations themselves.
@@ -50,4 +50,24 @@
 #let univalenceFormula = [
   $ transp^(i) (eqToPath(f)(i)) a
       ≡ T_(B)(T_(B)(T_(B)(f(a)))). $ <eq-ua>
+]
+
+#let cubicalBoundaryPeak = [
+  $ u &= Sys[(i=0) mapsto x, (i=1) mapsto y], & v &= p(i), \
+    q &= ⟨k⟩u : Path^(k)(bb(N), v, v), &
+    u &arrow.l q(0) arrow v. $
+]
+
+#let cubicalEmptyFaceSequence = [
+  $ M &= lambda (x:bb(N)). app(x,app(x,x)), \
+    t_0 &= app(M,M), & t_(n+1) &= app(M,t_n). $
+]
+
+#let nestedPolynomialFormula = [
+  $
+    P(X) &= Sigma_(s:S)(E(s) arrow X),
+    Q(X) &= Sigma_(t:T)(B(t) arrow X), \
+    S' &= Sigma_(s:S)(E(s) arrow T),
+    E'(s,g) &= Sigma_(e:E(s)) B(g(e)).
+  $
 ]

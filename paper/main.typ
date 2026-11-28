@@ -12,6 +12,7 @@
   "homotopy-localization",
   "higher-inductive-types",
   "cubical-calculus",
+  "cubical-reduction",
   "scope",
 )
 

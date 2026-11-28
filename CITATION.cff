@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "The preferred citation below links to the English main edition of v0.2.1. If you consulted another release, cite its tag instead."
+message: "The preferred citation below links to the English main edition of v0.2.3. If you consulted another release, cite its tag instead."
 title: "Homotopy Type Theory and Dependent Sequent Calculus"
 type: software
 authors:
@@ -13,6 +13,6 @@ preferred-citation:
   authors:
     - family-names: Amamiya
       given-names: Miu
-  version: "0.2.1"
+  version: "0.2.3"
   year: 2026
-  url: https://github.com/miuchan/hott-sequent-duality/releases/download/v0.2.1/hott-sequent.pdf
+  url: https://github.com/miuchan/hott-sequent-duality/releases/download/v0.2.3/hott-sequent.pdf

@@ -2,7 +2,9 @@
 
 Parametra mapo havas unikan finan levon kiam ĉiu linio de la bazo kun donita levita finpunkto havas ekzakte unu levitan linion. La taksa kvadrato pri linio kaj finpunkto estas tiam retrotiraĵo. Tio restas vera post retiro. Unuforma kompono liveras ekziston per inversa plenigo.
 
-*Teoremo.* Inter parametraj mapoj kun unuforma kompono, unika fina levo karakterizas konservon de la fiks-tranĉaj komencaj algebroj por ĉiuj donitaj ĉellingvoj kun senrestrikta kompono. La unu-punkta lingvo sufiĉas por neceso.
+En la subaj ŝanĝoj ni donas reindeksitajn eksterajn kaj rekursiajn argumentojn kaj bone tipitajn levitajn randojn. Ĉe ĉiu levo de kompono la linio leviĝas de la origina linio, kaj la flanko kaj la komenco estas la levitaj enigoj laŭ tiu linio. La datumoj komutu kun reindeksado. La unupunkta lingvo kaj randoj kun fiksaj eksteraj parametroj plenumas tiun kondiĉon. Ĉe variaj parametroj la ekzisto de tiaj datumoj estas aparta demando.
+
+*Teoremo.* Inter parametraj mapoj kun unuforma kompono, unika fina levo karakterizas konservon de la fiks-tranĉaj komencaj algebroj ĉe ĉiuj tiaj kontrolitaj indeksitaj ŝanĝoj de signaturo. La kompono en la algebroj estas senrestrikta. La unupunkta lingvo sufiĉas por neceso.
 
 *Sufiĉo.* Retiru la parametromapon al la indeksa familio kaj nomu ĝin $v$. Por kompono en $Pi_v E$, ĉe ĉiu supra argumento levu la tutan linion unike, taksu flankon kaj starton kaj komponu en $E$. Unikeco donas naturecon. La counuo ĉe fakta levita linio uzas ĝuste tiun linion kaj konservas komponon strikte. Konstruiloj estas donitaj per la po-punkta transpono. Randaj esprimoj estas konservataj per indukto, ankaŭ kiam ili enhavas komponon. La tranĉaĵa adjunkto tial validas por plenaj algebraj mapoj. Retiro, la maldekstra adjunkto, konservas komencecon.
 

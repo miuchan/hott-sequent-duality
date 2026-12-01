@@ -1,0 +1,23 @@
+#import "../../math/notation.typ": base, hcomp, loop
+
+== Unariaj funkciaj variabloj en malfermaj cirklaj rikordoj <cubical-open-circle-functions>
+
+Plivastigu la fragmenton de @cubical-open-circle-records per deklaroj $f:S^1 arrow S^1$ kaj termoj $f(t)$ kun $f$ deklarita variablo kaj $t$ termo de la fragmento. La du finpunktoj de voja deklaro povas uzi antaŭajn funkciajn variablojn en ĉi tiu maniero. Rikordo por $f(t)$ konservas la deklaran indekson kaj la argumentan rikordon. Normaligo sur kanonaj kartoj uzas la saman mezuron, ĉar apliko kun variabla kapo rekursias sur ĝia argumento kaj finpunkta vastigo uzas pli mallongan teleskopon. Rekonstruo uzas aplikan kongruecon kune kun la antaŭaj ekvacioj.
+
+*Teoremo.* Finia komparo de ĉi tiuj rikordoj decidas juĝan egalecon de bone tipitaj termoj de ĉi tiu plivastigita fragmento en la plena signaturo.
+
+*Pruvo.* Fiksu senfacan karton kaj du normaligitajn rikordojn de profundoj baritaj per $d$. Malfortigu la karton per unu freŝa dimensio $z$. Ĉiu fonta dimensia esprimo kaj ĉiu fonta faco estas sendependaj de $z$. La kanonaj kartoj de malfortigita origina faco estas la malnovaj kartoj plivastigitaj per $z$. Kaj iliaj mapoj kaj la levoj sub flankaj ligiloj lasas $z$ freŝa koordinato. Aparte, malnova propra faco restas propra kaj ne povas esti la nova faco $(z=0)$. Meti $z=0$ testas tiun lastan distingon, ĉar tiam $(z=0)$ estas plena kaj la malnova faco daŭre estas propra. Malsamaj malnovaj dimensiaj esprimoj ankaŭ restas malsamaj sub malfortigo, per la sama retiriĝo sur dimensiaj esprimoj.
+
+Uzu la samajn $H$ kaj $N_j=(d+1)j$ kiel en @cubical-open-circle-records. Difinu la termoperacion
+$
+  G_z(w)=hcomp^(i)[(z=0) mapsto w]w,
+$
+kun $w$ malfortigita en la flankan dimension. Ĝia kesto estas bone tipita ĉar la malsupra rando de tiu flanko estas $w$. Asignu al deklarita funkcio $f_j$ la abstrakton kun korpo $w mapsto H^(N_j)(G_z(w))$. Ĉe ĝenerala $z$ la fermita rikordo de $G_z(w)$ estas nenula restanta kesto, kies ĉapo estas la rikordo de $w$. La faco restas propra kaj nenula sur ĉiuj plivastigitaj malnovaj kartoj kaj sub iliaj levitaj komponaj dimensioj.
+
+Uzu la antaŭajn markilojn por cirklaj variabloj. Asignu vojajn variablojn en deklara ordo per la antaŭa konstruo de finpunktaj facoj super la plivastigita karto. Post asigno de la antaŭaj variabloj, iliaj aplikoj en finpunkta termo komputiĝas al konstruilaj esprimoj. Funkcia apliko uzas la montritan abstrakton kaj la rekursie tradukitan argumenton, kaj voja apliko specialigas sian montritan konstruilan linion. Tial la antaŭa konstruo de linio al fermita finpunkta rikordo donas la du flankajn liniojn bezonatajn por la sekva voja markilo, kun la postulataj malsupra kaj supra ekvacioj. La ĉapo de tiu markilo restas $H^(N_j)(loop(r))$ ĉe ĉiu nefinpunkta argumento $r$. Kune ĉi tiuj asignoj formas tipitan substituon en la originan teleskopon.
+
+Forigu la komencajn malplenflankajn konstruilojn $H$ de substituita rikordo. Rezulta longo pli granda ol $d$ venas de cirklavariabla folio aŭ funkcia apliko, kun $k+N_j$ reakiranta per divido je $d+1$ la antaŭan originan ĉenlongon $k$ kaj indekson $j$. Por cirkla variablo la restanta kapo estas $base$. Por funkcia apliko ĝi estas la restanta kesto $G_z$ kun faco $(z=0)$, kaj malkodigo de ĝia ĉapo reakiras la argumenton. Ĉi tiu paŝo legas nur la ĉapon ĉe la nuna kubo, do ĝi neniam specialigas $z$ sur la propra flanko de la markilo. La responda origina argumenta rikordo havas pli malgrandan profundon.
+
+Por ĉenlongoj ĝis $d$ konservu la ĉenon kaj apliku la antaŭan malkodilon ĉe la restanta kapo. La testo por voja markilo ankoraŭ detektas nenulan keston kies ĉapo havas pli ol $d$ komencajn malplenflankajn konstruilojn kaj finiĝas ĉe nefinpunkta maŝo. Ĉapo tradukita el funkcia apliko havas sian novan longan ĉenon finiĝantan ĉe $G_z$, do ĝi ne povas sukcesi en tiu testo. Ĉapoj de cirklaj variabloj finiĝas ĉe $base$, ĉapoj de vojaj aplikoj finiĝas ĉe nenula kesto, kaj origina maŝo povas havi maksimume $d$ originajn envolvaĵojn. Tio elĉerpas la eblajn kapojn de ĉapo. Por ordinara restanta kesto rekursu sur la ĉapo kaj sur la malnovaj flankkartoj plivastigitaj per $z$. Por punkto aŭ maŝo konservu ĝiajn malnovajn kapon kaj dimensiajn datumojn. Ĉi tiu rekursio malkodas la originan rikordon, inkluzive de ĝiaj funkciaj argumentoj, per indukto sur ĝia konstruila arbo.
+
+Juĝa egaleco restas sub la malfortigo kaj ĉi tiu substituo. La komparo de fermitaj cirklaj rikordoj de @cubical-ground-constructors devigas ke la substituitaj rikordoj kongruu. Malkodigo do donas egalajn originajn rikordojn sur la karto. Inverse, egalaj rikordoj rekonstruas juĝe egalajn termojn, kiel antaŭe. Komparu sur ĉiuj kanonaj kartoj kaj apliku lokecon. $square$

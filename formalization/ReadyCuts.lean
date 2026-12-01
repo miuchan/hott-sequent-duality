@@ -81,10 +81,10 @@ theorem reachable_coherent {program : Program} {state : State program}
   | refl => intro i v h; cases h
   | next _ step coherent => exact step_preserves_values coherent step
 
-theorem ready_step {program : Program} (state : State program) (i : Fin program.count)
+def executeReady {program : Program} (state : State program) (i : Fin program.count)
     (pending : i ∈ state.pending)
     (available : ∀ j, j ∈ program.dependencies i → state.values j ≠ none) :
-    ∃ target, Step state target := by
+    { target : State program // Step state target } := by
   let inputs : (j : Fin program.count) → j ∈ program.dependencies i → program.Value j :=
     fun j hj => (state.values j).get (Option.isSome_iff_ne_none.mpr (available j hj))
   let nextValues (j : Fin program.count) : Option (program.Value j) :=
@@ -98,13 +98,19 @@ theorem ready_step {program : Program} (state : State program) (i : Fin program.
         by_cases h : j = i
         · subst j
           simp [nextValues]
-        · simp [nextValues, h, state.pending_iff_missing] }
+        · simpa [nextValues, h] using state.pending_iff_missing j }
   refine ⟨target, ⟨i, inputs, pending, ?_, rfl, ?_, ?_⟩⟩
   · intro j hj
     exact (Option.some_get _).symm
   · simp [target, nextValues]
   · intro j hj
     simp [target, nextValues, hj]
+
+theorem ready_step {program : Program} (state : State program) (i : Fin program.count)
+    (pending : i ∈ state.pending)
+    (available : ∀ j, j ∈ program.dependencies i → state.values j ≠ none) :
+    ∃ target, Step state target :=
+  ⟨(executeReady state i pending available).val, (executeReady state i pending available).property⟩
 
 theorem terminal_completed {program : Program} (state : State program)
     (terminal : Terminal state) (i : Fin program.count) : state.values i ≠ none := by

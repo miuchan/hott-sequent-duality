@@ -1,0 +1,23 @@
+#import "../../math/notation.typ": base, hcomp, loop
+
+== Unary function variables in open circle records <cubical-open-circle-functions>
+
+Extend the fragment of @cubical-open-circle-records by declarations $f:S^1 arrow S^1$ and terms $f(t)$ with $f$ a declared variable and $t$ a term of the fragment. The two endpoints of a path declaration may use earlier function variables in this way. A record for $f(t)$ stores the declaration index and the argument record. Normalization on canonical charts uses the same measure, since an application with variable head recurses on its argument and an endpoint expansion uses a shorter telescope. Reconstruction uses application congruence as well as the earlier equations.
+
+*Theorem.* Finite comparison of these records decides full-signature judgmental equality of well-typed terms in this extended fragment.
+
+*Proof.* Fix a face-free chart and two normalized records of depths bounded by $d$. Weaken the chart by one fresh dimension $z$. Each source dimension expression and face is independent of $z$. The canonical charts of a weakened original face are the old charts extended by $z$. Both their maps and the lifts under side binders leave $z$ a fresh coordinate. In particular, an old extent that was proper remains proper, and cannot be the new face $(z=0)$. Setting $z=0$ tests this last distinction, since then $(z=0)$ is full and the old extent remains proper. Old dimension expressions also remain distinct under weakening, by the same retraction on dimension expressions.
+
+Use the same $H$ and $N_j=(d+1)j$ as in @cubical-open-circle-records. Define the term operation
+$
+  G_z(w)=hcomp^(i)[(z=0) mapsto w]w,
+$
+where $w$ is weakened into the side dimension. Its box is well typed because the lower edge of that side is $w$. Assign a declared function $f_j$ the abstraction with body $w mapsto H^(N_j)(G_z(w))$. At the generic $z$, the ground record of $G_z(w)$ is a nonempty retained box with cap the record of $w$. The face remains proper and nonzero on all the extended old charts and under their lifted composition dimensions.
+
+Use the previous circle-variable markers. Assign path variables in declaration order by the earlier endpoint-face construction over the enlarged chart. Once earlier variables have been assigned, their applications in an endpoint term compute to constructor expressions: a function application uses the displayed abstraction and the recursively translated argument, and a path application specializes its displayed constructor line. Thus the earlier construction of a line to a ground endpoint record gives the two side lines needed for the next path marker, with the required lower and upper equations. The cap of that marker remains $H^(N_j)(loop(r))$ at any nonendpoint argument $r$. Together these assignments form a typed substitution into the original telescope.
+
+Strip the leading empty-side $H$ constructors of a substituted record. A resulting length greater than $d$ comes from a circle-variable leaf or a function application, with $k+N_j$ recovering the preceding original chain length $k$ and index $j$ by division by $d+1$. For a circle variable the remaining head is $base$. For a function application it is the retained box $G_z$, with extent $(z=0)$, and decoding its cap recovers the argument. This step reads only the cap at the current cube, so it never specializes $z$ on the marker's own side. The corresponding original argument record has smaller depth.
+
+For chain lengths at most $d$, keep the chain and apply the earlier decoder at the remaining head. The path-marker test still detects a nonempty box whose cap has more than $d$ leading empty-side constructors and ends in a nonendpoint loop. A cap translated from a function application has its new long chain ending in $G_z$, so cannot pass that test. Circle-variable caps end in $base$, path-variable caps end in a nonempty box, and an original loop can have at most $d$ original wrappers. This exhausts the possible heads of a cap. For an ordinary retained box, recurse on the cap and the old side charts extended by $z$. For a point or loop keep its old head and dimension data. This recursion decodes the original record, including its function arguments, by induction on its constructor tree.
+
+Judgmental equality survives the weakening and this substitution. The ground circle record comparison of @cubical-ground-constructors forces the substituted records to agree. Decoding therefore gives equal original records on the chart. Conversely equal records reconstruct judgmentally equal terms, as before. Compare on all canonical charts and apply locality. $square$

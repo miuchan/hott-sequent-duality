@@ -1,0 +1,35 @@
+#import "../../math/notation.typ": Sect
+
+== Rectifying equations on constructor outputs <hit-output-law-rectification>
+
+Use either cubical model of @hit-composition-model-slices. Fix a computed prefix and the full input presheaf $A$ of a cell. Let $F arrow A$ be the prescribed input boundary, with a given method $d_F$ there. Let $C arrow A$ be the face on which the output law is imposed, and put $D=F inter C$. These inclusions are original faces, and the argument also applies to monomorphisms in the test model. All fibrations below are literal model fibrations, so the external bases may be nonfibrant.
+
+Use a relative output fibration $Y arrow A$ for the whole method. Over $C$ supply an observation $m:Y|_C arrow T$ which is a model fibration, a map $j:R arrow T$, and fibrations $R arrow C$ and $T arrow C$. A strict law for a method $d$ consists of $r:C arrow R$ with $m(d|_C)=j r$ over $C$. The prescribed law on $D$ is a section $r_D$ with $m(d_F|_D)=j r_D$. A coherent law in actual cubical data uses $r$ extending $r_D$ and a line $gamma$ over $C$ from $m(d|_C)$ to $j r$, constant on $D$. This description includes equality of two observations by taking $T$ to be a product over $C$ and $j$ to be the diagonal. The required fibration is then their joint observation.
+
+*Theorem.* Every such coherent law has a strict representative with the same prefix, boundary data and law section $r$. The change in the method is an actual cubical line, constant on $F$, and carries the specified law line to the constant law at the strict endpoint. In addition, the strict choices of method and law section present the full derived space of coherent choices at this prefix with the prescribed boundary.
+
+*Proof.* For a fibration $U arrow A$ and a prescribed section on $F$, write $Sect_F(A,U)$ for the cubical presheaf of parameterized sections with that boundary held constant. It is the fibre of the restriction between external mapping presheaves at the prescribed section. The slice and exponential-corner calculation of @hit-indexed-coherent-models makes it fibrant and computes its derived space of sections after taking derived maps from the terminal object. Use the analogous notation for $D arrow C$. The observation induces
+$
+  Sect_F(A,Y) arrow Sect_D(C,T).
+$
+This map is a fibration. To verify it, take an external trivial cofibration $K arrow L$ and a lifting problem. On $C times L$ lift the prescribed target in $T$ through $m$, starting from the already given map on $C times K$ and the fixed value on $D times L$. The inclusion of this union is the pushout product of $D arrow C$ with $K arrow L$, hence trivial. The resulting lift on $C times L$, the given section on $A times K$, and the fixed value on $F times L$ agree on the intersections. Their union includes into $A times L$ by the pushout product of $F union C arrow A$ with $K arrow L$. Lift along $Y arrow A$. All lifts keep the parameter and output index in their specified fibres.
+
+The strict choice presheaf is the pullback
+$
+  Sect_F(A,Y) times_(Sect_D(C,T)) Sect_D(C,R).
+$
+The left map is a fibration and the three presheaves are fibrant, so the strict pullback computes the homotopy pullback. Derived maps from the terminal object preserve it and give the asserted space of coherent choices. In particular this comparison retains its higher paths and the prescribed data on both faces.
+
+For the actual line, take the lifting problem just used at the zero endpoint inclusion $1 arrow I_c$, with prescribed target $gamma$. The lifted method family $d_t$ starts at $d$, stays fixed on $F$, and satisfies $m(d_t|_C)=gamma(t)$. Its upper endpoint satisfies $m(d_1|_C)=j r$ literally. Keep $r$ fixed and take the law line at parameter $t$ to be
+$
+  u mapsto gamma(t or u).
+$
+This runs from the new observation at $t$ to $j r$, is constant on $D$, is the prescribed law at $t=0$, and is constant at $t=1$. Thus the construction compares the specified witness as well as its endpoints. In the equality case, a law path from the second observation to the first can be paired with the constant first observation. The lift then retains that first observation exactly on $C$. $square$
+
+*Corollary (comparison over a displayed base).* Suppose the data above come from checked natural fields in a displayed constructor signature. Evaluate them pointwise on independent powers as in @hit-computed-display-fibrations. If working over a base algebra $H$, take the relative fibres over its fixed methods and law section. Require the projected law witness to be constant at the strict base law. For example, the observation fibration condition in a square of displayed and base outputs is supplied by the lifted comparison $Y|_C arrow Y_H|_C times_(T_H) T$, after pullback along the prescribed base method and its observation. The base displays in this expression are reindexed along the projected input map.
+
+The two displayed algebras with the law represented by a declared path, one with the given path and one with the strict equation and constant path, are joined by a strict acyclic span over $H$. Indeed put the whole method line and its law line on the relative interval power of the fixed carriers, evaluating the computed fields and their boundaries at the same parameter. The projection to $H$ remains constant by the relative lift and the constant projected law. The endpoint maps are strict acyclic matching fibrations by @hit-displayed-telescope-rectification. Consequently the span transports derived sections over $H$, including the fibres over the fixed prefix, and keeps the prescribed boundary equations. It is a comparison in the signature with the declared path. Any later ordinary cells can be carried along when they satisfy the moving-family lifting hypotheses of that theorem.
+
+*Example (endpoint and boundary identifications).* For a fibrant display $Z arrow C$ and a fixed external cofibration $S arrow K$, restriction of the fibrewise powers $Z^K arrow Z^S$ is a fibration by the exponential corner. An external map $S arrow L$ supplies $j:Z^L arrow Z^S$. These are fibrant powers and the strict law says the observed boundary factors through the specified identifications. In particular $K=I_c$, $S=partial I_c$ and $L=1$ turn a path output with coherently equal endpoints into an actual loop, preserving the prescribed input faces.
+
+Independent fibrancy of the two observations falls short of joint fibrancy. Take $A=C=1$, $F=0$ and $Y=Z=V(2)$ of @hit-motive-matching-obstruction, with the two observations the identity and bit complement. Both are strict isomorphisms for the cap-preserving composition. At the zero label there is a line from the second observation to the first, specified by its two vertex labels. The pair of this line with the constant zero observation gives a lifting problem for $Y arrow Z times Z$ at the zero interval endpoint. A lift would end at a bit equal to its complement. There is no such vertex. Thus the specified coherent law exists and no strict choice does, even with an empty prescribed input boundary.

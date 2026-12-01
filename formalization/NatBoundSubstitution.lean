@@ -30,6 +30,24 @@ mutual
       .cons profile (replace (fun x => weaken (env x)) line) (replaceSystem env tail)
 end
 
+theorem replace_identity (term : Expr v d) :
+    replace (fun name => Expr.var name) term = term := by
+  exact Expr.rec
+    (motive_1 := fun _ t => replace (fun name => Expr.var name) t = t)
+    (motive_2 := fun _ side => replaceSystem (fun name => Expr.var name) side = side)
+    (by intros; rfl) (by intros; rfl)
+    (by intro _ _ ih; simp only [replace, ih])
+    (by intro _ _ ih; simp only [replace, ih])
+    (by intro _ _ _ capIH sideIH; simp only [replace, capIH, sideIH])
+    (by intros; rfl)
+    (by
+      intro _ face line tail lineIH tailIH
+      simp only [replaceSystem, tailIH]
+      change System.cons face (replace (fun name => Expr.var name) line) tail =
+        .cons face line tail
+      rw [lineIH])
+    term
+
 theorem replace_substitute (term : Expr source d)
     (env : Fin source → Expr target d) (sub : Sub d e) :
     substitute sub (replace env term) =

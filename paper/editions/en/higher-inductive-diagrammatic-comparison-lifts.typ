@@ -1,0 +1,42 @@
+== Comparisons for diagrams of moving arities <hit-diagrammatic-comparison-lifts>
+
+Work in the original-face model. Let $J$ be a small direct category with ordinal degrees strictly increasing along nonidentity arrows. Let $C arrow A$ be a diagram of prescribed subobjects of arities, and write $L_j$ for the colimit of the diagram on proper arrows into $j$. For $n>=1$, put $T=I_c^n$ and let $b_n:partial T arrow T$ be its boundary. The data of a comparison at stage $j$ are given on
+$
+  H_j=(C_j times T) union_(C_j times partial T) (A_j times partial T),
+  quad Y_j=A_j times T.
+$
+We require an index $Y_j arrow D_j$ and a prescribed value $H_j arrow E_j$ over that index. Both are natural in $j$, where $p:E arrow D$ is a diagram of output families. Both the index and the fibrant output family may vary with $j$. Write
+$
+  lambda_j:C_j union_(L_j C) L_j A arrow A_j
+$
+for the relative latching map. The latching colimit includes every incoming arrow and its compositional relations.
+
+*Theorem.* The maps $lambda_j square b_n$ are all trivial cofibrations if and only if every natural comparison request lifts against every objectwise fibration $E arrow D$. The same condition permits an independent parameter $K$ and any compatible whole comparison prescribed over an original face $F subset K$. For fixed data the presheaf of natural completions is fibrant and weakly contractible. If the output maps have chosen composition and their transitions preserve it, fixed certificates at the latches give a chosen lifting operation. It is natural in strict maps of output diagrams and in changes of $(K,F)$ that pull back its original-face classifier. For $n=1$ the criterion implies those in all higher dimensions. In dimension zero use the maps $lambda_j$ themselves.
+
+=== The latching calculation
+
+The following is the direct case of relative Reedy latching and factorization. @riehl-verity-reedy
+
+Products with $T$ and $partial T$ preserve colimits. Expanding the latching pushout of $H arrow Y$ therefore identifies its relative latching map at $j$ with $lambda_j square b_n$. More explicitly, its source glues $H_j$ to $L_j A times T$ along $L_j H$. The incoming methods are identified on the earlier prescribed data and on all their prescribed boundary faces, giving precisely the pushout product. Suppose the latches are trivial. After choosing the lifts at all smaller degrees, their transition images give a map on $L_j Y$ into $E_j$ compatible with the prescribed map on $H_j$. Lift from their pushout at $j$. At a limit use all previously chosen values. This gives a natural diagonal because the domain of each stage includes the images of all incoming arrows.
+
+For the converse, factor an arbitrary map of diagrams $h:H arrow Y$ in increasing degree as $H arrow Z arrow Y$. At $j$, factor $H_j union_(L_j H) L_j Z arrow Y_j$ as a trivial cofibration followed by a fibration and use its middle object for $Z_j$. This makes $Z arrow Y$ an objectwise fibration and makes the relative latches of $H arrow Z$ trivial. A lift of $h$ against $Z arrow Y$ in this square makes $h$ a retract of $H arrow Z$. Relative latching sends this retract to a retract at every $j$. This proves necessity for the test against all ordinary objectwise fibrations.
+
+=== Choosing lifts with prescribed parameter faces
+
+Let $a:F arrow K$ be the independent original face. With parameter $K$ and a prescribed extension on $F$ the same stage lift uses the exponential corner of $p_j$ against $a$. This corner has a chosen composition. At each actual argument of $K$, use the composition of $p_j$ and add the face of $F$ at that argument to the given exterior face. On that added face use the prescribed output in $E_j$. The two sides agree by the corner equations and the full-side rule ensures exact restriction. Thus the choice commutes with restriction along any map of parameters pulling back the original-face classifier of $F$, including with the empty prescription. It also commutes with every map of outputs preserving the chosen composition. @hit-composition-model-slices
+
+For each $lambda_j square b_n$ choose once the retract certificate of @hit-relative-comparison-corners. Use it against these exponential corners with their chosen right structures. The certificate is fixed by the latching shape and reused at every parameter. Induction through the incoming maps now gives the naturality of the chosen family of diagonals. For a fixed request the relative extension against all such $F arrow K$ is the trivial fibration test for the presheaf of its natural completions. The higher-dimensional tests follow from $b_n=b_1 square dots.h square b_1$ and stability of trivial cofibrations under pushout product with cofibrations. For $n=0$ the prescribed part is just $C$, giving the stated latches. $square$
+
+=== Initiality under enlarging a diagram of methods
+
+Fix the arity diagram and the relative latches in dimension zero. Let a strict prefix model $X$ supply the output diagrams $E_X arrow D_X$, the index on $A$ and the prescribed methods on $C$. Suppose these data are strictly natural in prefix maps, commute with independent powers, and use pointwise chosen compositions in those powers. Take weak equivalences to be the prefix carrier equivalences. If all $lambda_j$ are trivial cofibrations, forgetting free enlarged methods induces an equivalence of localizations. A homotopy-initial prefix therefore gives a homotopy-initial model with the enlarged methods.
+
+Indeed the chosen zero-dimensional lifts extend the methods as a strict functor right inverse to forgetting. For any extended model, apply the chosen one-dimensional lifts between its methods and their chosen extensions from the prefix. They keep the entire diagram of prescribed methods constant. Currying this natural path gives enlarged methods on the independent interval power of the prefix, by the stated evaluation law. Both endpoint maps are strict from this model and weak on the carriers, since they invert the constant-path weak equivalence. The path construction is natural in extended models, proving that chosen extension after forgetting becomes the identity in the localization. If the presentation requires the distinguished extension, the two strict functors are inverse before localization and transport any ordinary initial prefix. @hit-dependent-mark-replacement
+
+=== Changing the outer base
+
+Suppose the arity diagram lies over $B$. Pullback to $B'$ commutes with latching colimits and independent products, since pullback in presheaf slices preserves colimits and finite limits. If $B' arrow B$ is a fibration, the pulled comparison latches are trivial cofibrations by Frobenius applied to their codomains. There is also an arbitrary-base-change criterion for dimension zero and consequently all dimensions. If each $lambda_j$ is a trivial cofibration *between fibrant objects of the slice over $B$*, every pullback remains weak. Indeed pullback is right Quillen on the literal slices and preserves weak equivalences between their fibrant objects. Original-face cofibrations also pull back, so the new $lambda_j$ remain trivial. @gambino-sattler-frobenius @hovey-model-categories
+
+An arbitrary base change can fail even for one object. Take $B=A=I_c$ and $C=(s=0)$. The lower endpoint inclusion is trivial. At $(s=1)$ the pulled pair is the empty inclusion into a point and its comparison corner is $partial I_c arrow I_c$. Assign distinct endpoint values in the constant two-element presheaf, which has chosen composition returning its cap, since every compatible side is constant in the composition dimension. The endpoints cannot extend to a line in that output.
+
+For an example with transitions, take two successive arities $I_t$ and $I_t times I_s$ with transition the lower side $s=0$. Mark $t=0$ in both. The latches are the lower point of the first line and the union of $s=0$ with $t=0$ in the square. Both are original open-box inclusions and hence also pass every positive-dimensional test. Put $D_0=1$, $D_1=I_s$ and let $D_0 arrow D_1$ select zero. Take $E_0=V$ and $E_1=I_s times V times W$, with $V,W$ vertex labelling presheaves of nonempty sets and with the cap-away-from-side compositions. Send $v$ to $(0,v,w_0)$ for a constant label $w_0$, preserving composition. The second result index is $s$, varying along the enlarged arity. The theorem fills all compatible comparisons, preserving the full first line comparison upon transition, both endpoint prescriptions and the marked edge in the second arity.

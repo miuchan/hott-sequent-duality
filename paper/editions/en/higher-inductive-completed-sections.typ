@@ -1,0 +1,35 @@
+#import "../../math/notation.typ": Fun, Idmap, Map
+
+== Displayed sections in the Čech completion <hit-completed-sections>
+
+Keep the site, the localized algebra presheaf $cal(L)$ and the Čech completion $cal(L)^(upright("sh"))$ of @hit-cover-local-repair. Write $J$ for its unit and $a$ for space-valued sheafification. For old objects $A,E$ over $B$, let $M_(A,E) arrow h_B$ be the space-valued presheaf family whose fibre at $u:T arrow B$ is $Map_(cal(L)(T))(u^*A,u^*E)$. Here $h_B$ is the representable presheaf of $B$. For an old displayed map $p:E arrow A$, let $S_p arrow h_B$ be the family whose fibre at $u$ is the space of sections of $u^*p$ in $cal(L)(T)$, with the commuting triangle included in the data.
+
+=== Computing mapping spaces and sections
+
+*Theorem.* The mapping spaces and displayed section spaces in the completion, between the indicated old objects and maps, are the fibres of the relative sheafifications
+$
+  a M_(A,E) arrow a h_B,
+  quad
+  a S_p arrow a h_B.
+$
+At $B$ take these fibres over its identity point. Every object of the completion is locally equivalent to the image of an old object. The strict section and its cut evaluations from @hit-cubical-derived-sections give the same points under the relative sheafification formula.
+
+*Proof.* With the complete Segal presentation $X$ of $cal(L)$, the family $M_(A,E)$ is $h_B times_(X_0 times X_0) X_1$, where the two endpoints over $h_B$ are $A$ and $E$. Applying the left exact functor $a$ gives the identical description for $a X$, using the sheafified representable. For $p$, first form the map from $M_(A,E)$ to $M_(A,A)$ by composition. This map comes from lifting pairs of short edges to $X_2$ by the Segal equivalence and then taking the long edge. After applying $a$, the lift is still a Segal equivalence and the long edge is composition in $a X$. Taking the fibre at the identity over $h_B$ gives $S_p$. This finite limit commutes with $a$, yielding the section formula. A strict section uses its original commuting triangle. The relative carrier functor of @hit-cubical-derived-sections induces a functor of completions by the universal property. In that carrier completion, evaluation at an old input is composition with the image of the input. It commutes with $J$ and thus sends the strict point to the image of its explicit cut. @lurie-higher-topos
+
+For local representation, take the presheaf image $I subset.eq a X_0$ of the unit $X_0 arrow a X_0$, viewing the target as a presheaf. Sheafification preserves images, and the sheafification of the unit is an equivalence. Thus $a I ≃ a X_0$. Pull back $I$ along a formal object $h_B arrow a X_0$. The result is a sieve on $B$ whose sheafification is $a h_B$, since $a$ preserves this pullback. By Lurie's Lemma 6.2.2.16 it is a covering sieve, so contains a chosen cover. On that cover the object belongs to the presheaf image, which means that it is in the component of an old object. In degree zero of a complete Segal space such a path is an equivalence of objects. This gives the claimed local representation. $square$ @lurie-higher-topos
+
+=== Initial algebras after completion
+
+*Theorem.* Suppose the chosen strict initial algebras $H_B$ have coherent comparisons $c_v:H_T arrow v^*H_B$ for the site arrows $v:T arrow B$, and every $c_v$ belongs to $W_T^(upright("loc"))$. Here coherence is the identity and composition law for the comparisons under the canonical identifications of successive pullbacks. Then $J H_B$ is initial in $cal(L)^(upright("sh"))(B)$. For any displayed map into it, including a map represented only in the completion, the derived section space is contractible.
+
+*Proof.* The images of the $c_v$ are equivalences by @hit-cover-local-repair. With their composition coherence, the objects $J H_B$ therefore determine a section of the completed category presheaf. At each $B$, send an old algebra $D$ to the arrow $J(H_B arrow D)$ given by strict initiality. A weak equivalence between old algebras maps to an equivalence of arrows because its two endpoint maps are equivalences. Hence this construction is a functor $cal(L)(B) arrow Fun([1],cal(L)^(upright("sh"))(B))$. Across $v$ its comparison is the square with source edge $J c_v$ and target edge the reindexing identification. It commutes by uniqueness from the strict initial algebra over $T$. These squares compose by the law for $c_v$, so the functors form a natural map of presheaves.
+
+The arrow-category presheaf of the completion is a stack, since $Fun([1],-)$ preserves limits. The natural map therefore extends across $J$ by the universal property of the completion. Its source endpoint is the constant functor at the coherent section $J H$, and its target endpoint is the identity. These identifications follow by applying the same universal property to the endpoints, compatibly with their restrictions to $cal(L)$. The extension is consequently a natural transformation from that constant functor to the identity. Its component at $J H_B$ is homotopic to the identity because on the old algebra $H_B$ the unique initial endomorphism is the identity. Naturality contracts every mapping space out of $J H_B$ to the corresponding component of this transformation. This proves initiality and gives the result on section spaces by taking homotopy fibres. For displays and evaluations given by old terms, the preceding comparison retains the strict section point. For a display in the completion the conclusion gives a derived section. $square$
+
+In particular, the hypothesis holds on a site of compatible checked lift-profile changes from @hit-terminal-lift-profile or @hit-tower-lift-profile. In that case their comparisons already belong to $W$. The theorem also allows comparisons in the larger cover-local class.
+
+=== A criterion for comparing completed semantics
+
+Let $F:cal(L) arrow cal(Y)$ be a natural interpretation in a presheaf of $(infinity,1)$-categories obeying Čech descent. To make the induced $cal(L)^(upright("sh")) arrow cal(Y)$ an equivalence, the following two tests suffice. For every old pair of objects, the target's mapping family is the relative sheafification of the old mapping family by the map induced by $F$. Every object of the target is locally equivalent to $F$ of an old object.
+
+In fact the mapping formula proves full faithfulness on old pairs at every base. For arbitrary completed pairs, represent both locally over a common cover, using pullbacks for a common refinement. Objects at every Čech level are then also represented by old objects up to equivalence, so the descent of mapping spaces proves full faithfulness for the pair. For a target object choose an old representative locally. On the Čech nerve all its descent objects belong to the essential images of the local fully faithful functors. Full faithfulness lifts its coherent descent diagram to the completion, where descent gives a global preimage. This proves essential surjectivity. The criterion checks a given interpretation, including a potential comparison with the topos algebras of @hit-infinity-models. The mapping and local representation tests are additional obligations for such a comparison.

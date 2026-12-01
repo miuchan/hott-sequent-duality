@@ -25,11 +25,10 @@ The original manuscript text and mathematical content in the Typst sources and P
 
 ## Mathematical results
 
-- **Simple types and fixed contexts.** The implicational calculus recovers the fixed-context categories and translation in the original Gentzen–Mints–Zucker theorem.
-- **Dependent types and axiomatic univalence.** Explicit cuts and dependent left rules give a strict isomorphism preserving dependent products, dependent sums, identity types with path induction, and a Tarski universe with its univalence axiom.
-- **Higher localization and mapping spaces.** The Rezk model gives the localization comparison. Derived sections of identity telescopes compute iterated path spaces with fixed boundaries in the localized mapping spaces.
-- **Higher inductive types.** The compiler handles all well-formed Kaposi–Kovács signatures. Their algebras satisfy coherent Čech descent in Grothendieck ∞-toposes, and their homotopy-initial algebras are stable under arbitrary parameter pullback. Cubical constructor presentations with equational input domains and conditional laws admit strict initial algebras and relative free extensions. Effective descent glues local cubical algebras and strict sections with the specified identifications. For the ordinary cubical localization, Čech completion inverts exactly the original maps that become weak equivalences on a cover, the least enlargement required for descent.
-- **Cubical type theory.** The CCHM-style comparison preserves faces, Kan composition, Glue, the Russell universe, and the cubical circle. Finite readback decides typed equality and yields a strongly normalizing and confluent revised cut procedure with hereditary mixed substitution. It also gives a decision procedure for fully annotated Church judgments. The original raw directed relation has irreducible cuts, unjoinable peaks, and infinite reductions.
+- **Dependent types.** The syntactic categories with families are strictly isomorphic for the specified language with dependent products, dependent sums, identity types, and axiomatic univalence. The simply typed restriction recovers Gentzen–Mints–Zucker duality in fixed contexts.
+- **Higher localization.** Derived sections of identity telescopes compute iterated path spaces with fixed boundaries and identify those paths with the corresponding higher homotopies in localized mapping spaces.
+- **Higher inductive signatures.** The paper proves the syntactic comparison for the Kaposi–Kovács grammar and homotopy initiality in Grothendieck ∞-toposes. Lean verifies the stated cubical checkers and model comparisons, including principal dependency windows and transport of checked declarations and raw dependencies under bijections of external branch choices.
+- **Cubical reduction.** The comparison preserves faces, Kan composition, Glue, the Russell universe, and the cubical circle. For the certified written relation, the joint completion is strongly normalizing and confluent and produces cut-free native readbacks. Its joins reflect the original certified conversion. The paper also gives counterexamples to termination, confluence, and cut elimination for the original raw directed relation.
 
 ## Build the PDFs
 
@@ -66,34 +65,13 @@ The [GitHub Actions workflow](.github/workflows/paper.yml) builds the four editi
 
 ## Check the Lean formalization
 
-- [CCHMGeometry.lean](formalization/CCHMGeometry.lean) verifies the De Morgan dimension and face tests, quantification of original faces, and endpoint forcing after substitution.
-- [ReadyCuts.lean](formalization/ReadyCuts.lean) verifies termination, completeness of terminal schedules, and confluence for a finite graph of total typed handlers.
-- [NatComposition.lean](formalization/NatComposition.lean) verifies open natural-number normalization, conversion and hereditary substitution for one outer dimension and sides constant in the composition dimension. It connects the face tests and the compiled successor and composition operations to the scheduler.
-- [NatCubical.lean](formalization/NatCubical.lean) verifies the cap-derived box fragment in arbitrary finite outer dimensions. It compares extents by face equality, decides masked conversion by charts, and proves preservation under simultaneous dimension and term substitution.
-- [NatDependentSides.lean](formalization/NatDependentSides.lean) verifies typing and evaluation of boxes with one outer dimension and side lines that can vary in the composition dimension. Each line is a whole open term from the one-dimensional fragment. It checks lower-edge compatibility and verifies both selection of the true upper endpoint and the ready-cut evaluation.
-- [NatCubicalSides.lean](formalization/NatCubicalSides.lean) validates lower edges and overlaps of varying side lines in arbitrary finite outer dimensions. It checks equality between cover presentations and proves agreement of direct and successive reindexing on cross-intersections.
-- [NatCubicalDispatch.lean](formalization/NatCubicalDispatch.lean) verifies evaluation of boxes whose caps and open side lines are core terms. It gives the specified upper value on each active chart and proves the hereditary unit and composition laws up to the typed equations.
-- [NatCubicalRecursiveCaps.lean](formalization/NatCubicalRecursiveCaps.lean) permits arbitrarily nested varying-side boxes as caps while keeping chart lines in the core. The evaluator takes typed input with lower-edge witnesses and gives judgmentally sound readback on every chart, including from the ready-cut scheduler. Its executable checker accepts cases whose recursively evaluated caps have suitable core observations at the lower edges.
-- [NatCubicalRecursiveReindex.lean](formalization/NatCubicalRecursiveReindex.lean) proves that mixed substitution transports the typed equations of recursive caps to any consistent chart forcing the original one. It verifies the hereditary identity and composition laws by comparing whole side lines on overlaps.
-- [NatBoundSides.lean](formalization/NatBoundSides.lean) uses bounded dimension names to allow nesting in both caps and side lines. For inputs with typing and boundary certificates it normalizes caps and whole open side lines, checks the shape of the result, and gives a source equation on every chart. It also proves that dimension renaming and endpoint substitution preserve typing and the boundary equations.
-- [NatBoundSubstitution.lean](formalization/NatBoundSubstitution.lean) verifies capture-free term replacement, its interaction with dimension renaming and endpoint substitution, and their composition laws for the bounded syntax.
-- [NatBoundDeMorgan.lean](formalization/NatBoundDeMorgan.lean) implements general De Morgan substitution on the bounded raw syntax. It proves that the resulting list of side charts covers exactly the substituted face and agrees with the earlier chart pullback on dimension renamings and endpoint substitutions.
+With Python 3.9 or newer and [Elan](https://github.com/leanprover/elan), run from the repository root.
 
 ```sh
-proof_dir=$(mktemp -d)
-lean +leanprover/lean4:v4.36.0 -o "$proof_dir/ReadyCuts.olean" formalization/ReadyCuts.lean &&
-lean +leanprover/lean4:v4.36.0 -o "$proof_dir/CCHMGeometry.olean" formalization/CCHMGeometry.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatComposition.olean" formalization/NatComposition.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatCubical.olean" formalization/NatCubical.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 formalization/NatDependentSides.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatCubicalSides.olean" formalization/NatCubicalSides.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatCubicalDispatch.olean" formalization/NatCubicalDispatch.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatCubicalRecursiveCaps.olean" formalization/NatCubicalRecursiveCaps.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 formalization/NatCubicalRecursiveReindex.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 -o "$proof_dir/NatBoundSides.olean" formalization/NatBoundSides.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 formalization/NatBoundSubstitution.lean &&
-LEAN_PATH="$proof_dir" lean +leanprover/lean4:v4.36.0 formalization/NatBoundDeMorgan.lean
+python3 scripts/check-lean.py
 ```
+
+The script uses Lean 4.36.0, discovers local imports, and checks every module in a temporary build directory. Pass `-j 1` for a sequential build. See the [Lean module guide](formalization/README.md) for theorem and implementation references.
 
 ## Source layout
 

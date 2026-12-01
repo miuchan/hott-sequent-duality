@@ -182,6 +182,28 @@ def Covers (outer face : Profile d) : Prop := ∀ literal ∈ face, literal ∈ 
 
 theorem covers_empty (outer : Profile d) : Covers outer [] := by simp [Covers]
 
+theorem Covers.lift {outer inner : Profile d} (covers : Covers outer inner) :
+    Covers (liftProfile outer) (liftProfile inner) := by
+  intro literal member
+  obtain ⟨old, inInner, rfl⟩ := List.mem_map.mp member
+  exact List.mem_map.mpr ⟨old, covers old inInner, rfl⟩
+
+theorem covers_append_left (left right : Profile d) : Covers (left ++ right) left :=
+  fun _ member => List.mem_append_left _ member
+
+theorem covers_append_right (left right : Profile d) : Covers (left ++ right) right :=
+  fun _ member => List.mem_append_right _ member
+
+theorem Covers.trans {a b c : Profile d} (ab : Covers a b) (bc : Covers b c) : Covers a c :=
+  fun literal member => ab literal (bc literal member)
+
+theorem Covers.append {a b c d : Profile dimensions} (ab : Covers a b) (cd : Covers c d) :
+    Covers (a ++ c) (b ++ d) := by
+  intro literal member
+  rcases List.mem_append.mp member with onLeft | onRight
+  · exact List.mem_append_left _ (ab literal onLeft)
+  · exact List.mem_append_right _ (cd literal onRight)
+
 def System.entries : System v d → List (Profile d × Expr v (d+1))
   | .empty => []
   | .cons face line rest => (face, line) :: rest.entries
@@ -384,6 +406,22 @@ theorem System.allZero_iff (side : System v d) :
 def signed (profile : Profile d) : CCHMGeometry.Clause :=
   profile.map (fun l => (l.1.val, l.2))
 
+/-- A corresponding row of a side system with a specified exterior chart. -/
+structure RowMatch (side : System v d) (profile : Profile d) where
+  line : Expr v (d+1)
+  member : (profile, line) ∈ side.entries
+
+/-- A side row whose exterior face contains the required chart. -/
+structure CoveredRow (side : System v d) (profile : Profile d) where
+  face : Profile d
+  line : Expr v (d+1)
+  member : (face, line) ∈ side.entries
+  covers : Covers profile face
+
+def RowMatch.covered {side : System v d} {profile : Profile d} (matchRow : RowMatch side profile) :
+    CoveredRow side profile :=
+  ⟨profile, matchRow.line, matchRow.member, fun _ member => member⟩
+
 /- Certificates attach proofs to each entire open side, its actual closed
    endpoints, its lower equation in its chart, and all overlaps. In this
    presentation each line and each endpoint also has a global typing
@@ -429,10 +467,24 @@ mutual
         Eqn profile a b → pull sub profile = some restricted →
         Typed (substitute sub a) → Typed (substitute sub b) →
         Eqn restricted (substitute sub a) (substitute sub b)
-    | boxLines (rewrite : Expr v (d+1) → Expr v (d+1)) :
-        Typed (.box cap side) → Typed (.box cap (side.mapLines rewrite)) →
-        (∀ branch ∈ side.entries, Eqn (liftProfile branch.1) branch.2 (rewrite branch.2)) →
-        Eqn profile (.box cap side) (.box cap (side.mapLines rewrite))
+    /-- On the current chart, each nonempty row is covered by a row of the
+        other system in both directions. The caps agree on the current chart,
+        and the whole open lines agree on the originating restricted row. -/
+    | boxRows {leftCap rightCap : Expr v d} {left right : System v d} {profile : Profile d} :
+        Typed (.box leftCap left) → Typed (.box rightCap right) → Eqn profile leftCap rightCap →
+        (forward : ∀ branch ∈ left.entries,
+          CCHMGeometry.Consistent (signed (profile ++ branch.1)) →
+            CoveredRow right (profile ++ branch.1)) →
+        (backward : ∀ branch ∈ right.entries,
+          CCHMGeometry.Consistent (signed (profile ++ branch.1)) →
+            CoveredRow left (profile ++ branch.1)) →
+        (∀ branch (member : branch ∈ left.entries)
+          (valid : CCHMGeometry.Consistent (signed (profile ++ branch.1))),
+          Eqn (liftProfile (profile ++ branch.1)) branch.2 (forward branch member valid).line) →
+        (∀ branch (member : branch ∈ right.entries)
+          (valid : CCHMGeometry.Consistent (signed (profile ++ branch.1))),
+          Eqn (liftProfile (profile ++ branch.1)) (backward branch member valid).line branch.2) →
+        Eqn profile (.box leftCap left) (.box rightCap right)
 end
 
 theorem Typed.unSucc {t : Expr v d} (typed : Typed (.succ t)) : Typed t := by
@@ -468,7 +520,147 @@ theorem Eqn.typed {a b : Expr v d} {profile : Profile d} (eq : Eqn profile a b) 
   · exact fun typed _ _ => ⟨typed, .zero⟩
   · exact fun typed before _ _ => ⟨typed, .succ before⟩
   · exact fun _ _ _ left right _ _ _ => ⟨left, right⟩
-  · exact fun _ left right _ _ _ _ => ⟨left, right⟩
+  · intros
+    exact ⟨by assumption, by assumption⟩
+
+theorem Eqn.boxScopedRows_of_matches {leftCap rightCap : Expr v d}
+    {left right : System v d} {profile : Profile d}
+    (leftTyped : Typed (.box leftCap left)) (rightTyped : Typed (.box rightCap right))
+    (caps : Eqn profile leftCap rightCap)
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed (profile ++ branch.1)) →
+      ∃ row : CoveredRow right (profile ++ branch.1),
+        Eqn (liftProfile (profile ++ branch.1)) branch.2 row.line)
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed (profile ++ branch.1)) →
+      ∃ row : CoveredRow left (profile ++ branch.1),
+        Eqn (liftProfile (profile ++ branch.1)) row.line branch.2) :
+    Eqn profile (.box leftCap left) (.box rightCap right) :=
+  .boxRows leftTyped rightTyped caps
+    (fun branch member valid => Classical.choose (forward branch member valid))
+    (fun branch member valid => Classical.choose (backward branch member valid))
+    (fun branch member valid => Classical.choose_spec (forward branch member valid))
+    (fun branch member valid => Classical.choose_spec (backward branch member valid))
+
+theorem Covers.consistent {outer inner : Profile d} (included : Covers outer inner)
+    (valid : CCHMGeometry.Consistent (signed outer)) : CCHMGeometry.Consistent (signed inner) := by
+  have signedIncluded : ∀ l ∈ signed inner, l ∈ signed outer := by
+    intro literal member
+    obtain ⟨row, inInner, rfl⟩ := List.mem_map.mp member
+    exact List.mem_map.mpr ⟨row, included row inInner, rfl⟩
+  exact fun literal here opposite => valid literal (signedIncluded _ here) (signedIncluded _ opposite)
+
+theorem Eqn.boxCoveredRows_of_matches {cap : Expr v d} {left right : System v d} {profile : Profile d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) →
+      ∃ row : CoveredRow right branch.1, Eqn (liftProfile branch.1) branch.2 row.line)
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed branch.1) →
+      ∃ row : CoveredRow left branch.1, Eqn (liftProfile branch.1) row.line branch.2) :
+    Eqn profile (.box cap left) (.box cap right) := by
+  refine .boxScopedRows_of_matches leftTyped rightTyped (.refl leftTyped.cap) ?_ ?_
+  · intro branch member valid
+    have covered := covers_append_right profile branch.1
+    obtain ⟨row, agrees⟩ := forward branch member (covered.consistent valid)
+    exact ⟨⟨row.face, row.line, row.member, covered.trans row.covers⟩, agrees.restrict covered.lift⟩
+  · intro branch member valid
+    have covered := covers_append_right profile branch.1
+    obtain ⟨row, agrees⟩ := backward branch member (covered.consistent valid)
+    exact ⟨⟨row.face, row.line, row.member, covered.trans row.covers⟩, agrees.restrict covered.lift⟩
+
+theorem Eqn.boxLiveRows_of_matches {cap : Expr v d} {left right : System v d} {profile : Profile d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) →
+      ∃ line, (branch.1, line) ∈ right.entries ∧ Eqn (liftProfile branch.1) branch.2 line)
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed branch.1) →
+      ∃ line, (branch.1, line) ∈ left.entries ∧ Eqn (liftProfile branch.1) line branch.2) :
+    Eqn profile (.box cap left) (.box cap right) := by
+  refine .boxCoveredRows_of_matches leftTyped rightTyped ?_ ?_
+  · intro branch member valid
+    obtain ⟨line, inRight, agrees⟩ := forward branch member valid
+    exact ⟨⟨branch.1, line, inRight, fun _ h => h⟩, agrees⟩
+  · intro branch member valid
+    obtain ⟨line, inLeft, agrees⟩ := backward branch member valid
+    exact ⟨⟨branch.1, line, inLeft, fun _ h => h⟩, agrees⟩
+
+theorem Eqn.boxRows_of_matches {cap : Expr v d} {left right : System v d} {profile : Profile d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, ∃ line, (branch.1, line) ∈ right.entries ∧
+      Eqn (liftProfile branch.1) branch.2 line)
+    (backward : ∀ branch ∈ right.entries, ∃ line, (branch.1, line) ∈ left.entries ∧
+      Eqn (liftProfile branch.1) line branch.2) :
+    Eqn profile (.box cap left) (.box cap right) :=
+  .boxLiveRows_of_matches leftTyped rightTyped
+    (fun branch member _ => forward branch member) (fun branch member _ => backward branch member)
+
+private theorem zipped_self_eq {values : List α} {left right : α}
+    (paired : (left, right) ∈ values.zip values) : left = right := by
+  induction values with
+  | nil => cases paired
+  | cons head tail ih =>
+    change (left, right) ∈ (head, head) :: tail.zip tail at paired
+    rcases List.mem_cons.mp paired with atHead | atTail
+    · exact (congrArg Prod.fst atHead).trans (congrArg Prod.snd atHead).symm
+    · exact ih atTail
+
+theorem zipped_profile_eq {left right : System v d}
+    (profiles : left.entries.map Prod.fst = right.entries.map Prod.fst)
+    {row : (Profile d × Expr v (d+1)) × (Profile d × Expr v (d+1))}
+    (paired : row ∈ left.entries.zip right.entries) : row.1.1 = row.2.1 := by
+  have origins : (row.1.1, row.2.1) ∈
+      (left.entries.map Prod.fst).zip (right.entries.map Prod.fst) := by
+    rw [List.zip_map]
+    exact List.mem_map.mpr ⟨row, paired, rfl⟩
+  rw [← profiles] at origins
+  exact zipped_self_eq origins
+
+theorem Eqn.boxLines {cap : Expr v d} {left right : System v d} {profile : Profile d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (profiles : left.entries.map Prod.fst = right.entries.map Prod.fst)
+    (equals : ∀ pair ∈ left.entries.zip right.entries,
+      Eqn (liftProfile pair.1.1) pair.1.2 pair.2.2) :
+    Eqn profile (.box cap left) (.box cap right) := by
+  have lengths : left.entries.length = right.entries.length := by
+    simpa only [List.length_map] using congrArg List.length profiles
+  apply boxRows_of_matches leftTyped rightTyped
+  · intro branch member
+    have inZip : branch ∈ (left.entries.zip right.entries).map Prod.fst := by
+      rwa [List.map_fst_zip (Nat.le_of_eq lengths)]
+    obtain ⟨⟨leftBranch, rightBranch⟩, paired, leftEq⟩ := List.mem_map.mp inZip
+    change leftBranch = branch at leftEq
+    subst leftBranch
+    have rightIn := (List.of_mem_zip paired).right
+    have profileEq := zipped_profile_eq profiles paired
+    change branch.1 = rightBranch.1 at profileEq
+    refine ⟨rightBranch.2, ?_, equals _ paired⟩
+    rw [profileEq]
+    exact rightIn
+  · intro branch member
+    have inZip : branch ∈ (left.entries.zip right.entries).map Prod.snd := by
+      rwa [List.map_snd_zip (Nat.le_of_eq lengths.symm)]
+    obtain ⟨⟨leftBranch, rightBranch⟩, paired, rightEq⟩ := List.mem_map.mp inZip
+    change rightBranch = branch at rightEq
+    subst rightBranch
+    have leftIn := (List.of_mem_zip paired).left
+    have profileEq := zipped_profile_eq profiles paired
+    change leftBranch.1 = branch.1 at profileEq
+    refine ⟨leftBranch.2, ?_, ?_⟩
+    · rw [← profileEq]
+      exact leftIn
+    · rw [← profileEq]
+      exact equals _ paired
+
+theorem Eqn.mapLines {cap : Expr v d} {side : System v d} {profile : Profile d}
+    (rewrite : Expr v (d+1) → Expr v (d+1))
+    (left : Typed (.box cap side)) (right : Typed (.box cap (side.mapLines rewrite)))
+    (equals : ∀ branch ∈ side.entries, Eqn (liftProfile branch.1) branch.2 (rewrite branch.2)) :
+    Eqn profile (.box cap side) (.box cap (side.mapLines rewrite)) := by
+  refine .boxLines left right ?_ ?_
+  · rw [System.map_entries, List.map_map]
+    rfl
+  · intro pair member
+    rw [System.map_entries, List.zip_map_right] at member
+    obtain ⟨⟨a, b⟩, inZip, rfl⟩ := List.mem_map.mp member
+    have same := zipped_self_eq inZip
+    subst b
+    exact equals a (List.of_mem_zip inZip).left
 
 theorem Typed.substitute {t : Expr v d} (typed : Typed t) (sub : Sub d e) :
     Typed (BoundSides.substitute sub t) := by
@@ -481,7 +673,7 @@ theorem Typed.substitute {t : Expr v d} (typed : Typed t) (sub : Sub d e) :
     (fun _ _ => trivial) (fun _ _ => trivial) trivial (fun _ _ => trivial)
     (fun _ _ _ _ _ _ => trivial) (fun _ _ _ _ => trivial)
     (fun _ _ _ => trivial) (fun _ _ _ _ => trivial)
-    (fun _ _ _ _ _ _ _ _ => trivial) (fun _ _ _ _ _ _ _ => trivial)
+    (fun _ _ _ _ _ _ _ _ => trivial) (by intros; trivial)
     typed sub
   · intros
     exact .zero
@@ -558,6 +750,157 @@ private theorem covers_open_right (left right : Profile d) :
     Covers (liftProfile (left ++ right)) (liftProfile right) := by
   intro literal member
   simpa only [liftProfile, List.map_append] using List.mem_append_right (liftProfile left) member
+
+def System.exterior (side : System v d) : CCHMGeometry.Formula :=
+  CCHMGeometry.fromClauses (side.entries.map (fun branch => signed branch.1))
+
+private theorem rows_exterior_included {left right : System v d} {chart : Profile d}
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed (chart ++ branch.1)) →
+      CoveredRow right (chart ++ branch.1))
+    (profile : CCHMGeometry.Clause) (valid : CCHMGeometry.Consistent profile)
+    (hasChart : (CCHMGeometry.clauseFormula (signed chart)).holds profile = true)
+    (inside : left.exterior.holds profile = true) :
+    right.exterior.holds profile = true := by
+  unfold System.exterior CCHMGeometry.Formula.holds at *
+  rw [CCHMGeometry.eval_fromClauses] at inside ⊢
+  obtain ⟨clause, member, covered⟩ := inside
+  obtain ⟨old, oldMember, rfl⟩ := List.mem_map.mp member
+  have chartHeld := (CCHMGeometry.eval_clauseFormula _ _).mp hasChart
+  have combined : ∀ literal ∈ signed (chart ++ old.1), profile.contains literal = true := by
+    intro literal inside
+    rw [signed, List.map_append] at inside
+    rcases List.mem_append.mp inside with onChart | onRow
+    · exact chartHeld literal onChart
+    · exact covered literal onRow
+  have contained : ∀ literal ∈ signed (chart ++ old.1), literal ∈ profile := by
+    simpa using combined
+  have consistent : CCHMGeometry.Consistent (signed (chart ++ old.1)) :=
+    fun literal here opposite => valid literal (contained literal here) (contained _ opposite)
+  let next := forward old oldMember consistent
+  refine ⟨signed next.face, List.mem_map.mpr ⟨(next.face, next.line), next.member, rfl⟩, ?_⟩
+  intro literal inNext
+  obtain ⟨raw, rawInNext, rfl⟩ := List.mem_map.mp inNext
+  exact combined _ (List.mem_map.mpr ⟨raw, next.covers raw rawInNext, rfl⟩)
+
+/-- Scoped covering witnesses identify the two exterior faces on the current
+    chart, including when an entire row becomes empty after restriction. -/
+theorem boxScopedRows_same_exterior {left right : System v d} (chart : Profile d)
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed (chart ++ branch.1)) →
+      CoveredRow right (chart ++ branch.1))
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed (chart ++ branch.1)) →
+      CoveredRow left (chart ++ branch.1)) :
+    CCHMGeometry.faceEqual (CCHMGeometry.Formula.meet (CCHMGeometry.clauseFormula (signed chart)) left.exterior)
+      (CCHMGeometry.Formula.meet (CCHMGeometry.clauseFormula (signed chart)) right.exterior) = true := by
+  apply (CCHMGeometry.faceEqual_iff _ _).mpr
+  intro profile valid
+  let extent := CCHMGeometry.clauseFormula (signed chart)
+  change (extent.holds profile && left.exterior.holds profile) =
+    (extent.holds profile && right.exterior.holds profile)
+  cases hasChart : extent.holds profile with
+  | false => rfl
+  | true =>
+    simp only [Bool.true_and]
+    have toRight := rows_exterior_included forward profile valid hasChart
+    have toLeft := rows_exterior_included backward profile valid hasChart
+    cases a : left.exterior.holds profile <;> cases b : right.exterior.holds profile <;> simp_all
+
+/-- The matching-row premises of box congruence give the same full side
+    extent in the CCHM face lattice. Inconsistent clauses are empty. -/
+theorem boxCoveredRows_same_exterior {left right : System v d}
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) → CoveredRow right branch.1)
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed branch.1) → CoveredRow left branch.1) :
+    CCHMGeometry.faceEqual left.exterior right.exterior = true := by
+  apply (CCHMGeometry.faceEqual_iff _ _).mpr
+  intro profile valid
+  have toRight := rows_exterior_included (chart := []) forward profile valid rfl
+  have toLeft := rows_exterior_included (chart := []) backward profile valid rfl
+  cases a : left.exterior.holds profile <;> cases b : right.exterior.holds profile <;> simp_all
+
+theorem boxLiveRows_same_exterior {left right : System v d}
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) → RowMatch right branch.1)
+    (backward : ∀ branch ∈ right.entries, CCHMGeometry.Consistent (signed branch.1) → RowMatch left branch.1) :
+    CCHMGeometry.faceEqual left.exterior right.exterior = true :=
+  boxCoveredRows_same_exterior (fun branch member valid => (forward branch member valid).covered)
+    (fun branch member valid => (backward branch member valid).covered)
+
+theorem boxRows_same_exterior {left right : System v d}
+    (forward : ∀ branch ∈ left.entries, RowMatch right branch.1)
+    (backward : ∀ branch ∈ right.entries, RowMatch left branch.1) :
+    CCHMGeometry.faceEqual left.exterior right.exterior = true :=
+  boxLiveRows_same_exterior (fun branch member _ => forward branch member)
+    (fun branch member _ => backward branch member)
+
+private theorem matched_cross_overlap {cap : Expr v d} {right : System v d}
+    (rightTyped : Typed (.box cap right)) (chart : Profile d)
+    (a b : Profile d × Expr v (d+1)) (hb : b ∈ right.entries)
+    (matched : CoveredRow right (chart ++ a.1))
+    (agrees : Eqn (liftProfile (chart ++ a.1)) a.2 matched.line) :
+    Eqn (liftProfile ((chart ++ a.1) ++ b.1)) a.2 b.2 := by
+  have included := matched.covers.append (fun _ h => h : Covers b.1 b.1)
+  have withinRight : Eqn (liftProfile ((chart ++ a.1) ++ b.1)) matched.line b.2 := by
+    cases rightTyped with
+    | box _ _ _ _ _ overlap =>
+      exact (overlap (matched.face, matched.line) matched.member b hb).restrict included.lift
+  exact (agrees.restrict (covers_open_left (chart ++ a.1) b.1)).trans withinRight
+
+/-- A matched row yields agreement with every row of the other system
+    on the entire open composition dimension above their intersection. -/
+theorem boxRows_cross_overlap {cap : Expr v d} {left right : System v d}
+    (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, RowMatch right branch.1)
+    (agrees : ∀ branch member,
+      Eqn (liftProfile branch.1) branch.2 (forward branch member).line)
+    (a : Profile d × Expr v (d+1)) (ha : a ∈ left.entries)
+    (b : Profile d × Expr v (d+1)) (hb : b ∈ right.entries) :
+    Eqn (liftProfile (a.1 ++ b.1)) a.2 b.2 :=
+  matched_cross_overlap rightTyped [] a b hb (forward a ha).covered (agrees a ha)
+
+/-- Every cross-overlap is still coherent when empty clauses may be
+    unmatched. An overlap contained in an empty clause is itself empty. -/
+theorem boxScopedRows_cross_overlap {leftCap rightCap : Expr v d} {left right : System v d}
+    (leftTyped : Typed (.box leftCap left)) (rightTyped : Typed (.box rightCap right)) (chart : Profile d)
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed (chart ++ branch.1)) → CoveredRow right (chart ++ branch.1))
+    (agrees : ∀ branch member valid,
+      Eqn (liftProfile (chart ++ branch.1)) branch.2 (forward branch member valid).line)
+    (a : Profile d × Expr v (d+1)) (ha : a ∈ left.entries)
+    (b : Profile d × Expr v (d+1)) (hb : b ∈ right.entries) :
+    Eqn (liftProfile ((chart ++ a.1) ++ b.1)) a.2 b.2 := by
+  by_cases valid : CCHMGeometry.Consistent (signed (chart ++ a.1))
+  · exact matched_cross_overlap rightTyped chart a b hb (forward a ha valid) (agrees a ha valid)
+  · apply Eqn.empty
+    · intro overlapValid
+      apply valid
+      have shifted : ∀ l ∈ signed (chart ++ a.1), (l.1 + 1, l.2) ∈ signed (liftProfile ((chart ++ a.1) ++ b.1)) := by
+        intro l member
+        obtain ⟨row, inLeft, rfl⟩ := List.mem_map.mp member
+        exact List.mem_map.mpr ⟨(row.1.succ, row.2),
+          List.mem_map.mpr ⟨row, List.mem_append_left _ inLeft, rfl⟩, rfl⟩
+      exact fun l member opposite => overlapValid _ (shifted l member) (shifted _ opposite)
+    · cases leftTyped with
+      | box _ lines _ _ _ _ => exact lines a ha
+    · cases rightTyped with
+      | box _ lines _ _ _ _ => exact lines b hb
+
+theorem boxCoveredRows_cross_overlap {cap : Expr v d} {left right : System v d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) → CoveredRow right branch.1)
+    (agrees : ∀ branch member valid,
+      Eqn (liftProfile branch.1) branch.2 (forward branch member valid).line)
+    (a : Profile d × Expr v (d+1)) (ha : a ∈ left.entries)
+    (b : Profile d × Expr v (d+1)) (hb : b ∈ right.entries) :
+    Eqn (liftProfile (a.1 ++ b.1)) a.2 b.2 :=
+  boxScopedRows_cross_overlap leftTyped rightTyped [] forward agrees a ha b hb
+
+theorem boxLiveRows_cross_overlap {cap : Expr v d} {left right : System v d}
+    (leftTyped : Typed (.box cap left)) (rightTyped : Typed (.box cap right))
+    (forward : ∀ branch ∈ left.entries, CCHMGeometry.Consistent (signed branch.1) → RowMatch right branch.1)
+    (agrees : ∀ branch member valid,
+      Eqn (liftProfile branch.1) branch.2 (forward branch member valid).line)
+    (a : Profile d × Expr v (d+1)) (ha : a ∈ left.entries)
+    (b : Profile d × Expr v (d+1)) (hb : b ∈ right.entries) :
+    Eqn (liftProfile (a.1 ++ b.1)) a.2 b.2 :=
+  boxCoveredRows_cross_overlap leftTyped rightTyped
+    (fun branch member valid => (forward branch member valid).covered) agrees a ha b hb
 
 /-- Changing whole open lines preserves both closed endpoint formations,
     the cap equation on each branch and the equations on its overlaps. -/
@@ -783,7 +1126,7 @@ theorem evaluate_sound (t : Expr v d) (typed : Typed t) (profile : Profile d) :
             exact smaller _ less _ rfl typedLine (liftProfile branch.1)
           have prepared := next.replaceLines evaluate lineEq
           exact (Eqn.boxCap evidence next (capEq.restrict (covers_empty scope))).trans
-            ((Eqn.boxLines evaluate next prepared lineEq).trans (dispatch_sound _ _ prepared scope))
+            ((Eqn.mapLines evaluate next prepared lineEq).trans (dispatch_sound _ _ prepared scope))
   exact proofBySize t.nodes t rfl typed profile
 
 def PredBlocked : Expr v d → Prop

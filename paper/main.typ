@@ -20,7 +20,5 @@
   #for section in sections [
     #include (edition + section + ".typ")
   ]
-  #block(breakable: false, width: 100%)[
-    #bibliography("references.bib", title: front-matter.bibliography-label, style: "ieee")
-  ]
+  #bibliography("references.bib", title: front-matter.bibliography-label, style: "ieee")
 ]

@@ -18,9 +18,6 @@ compile() {
   if [ -n "$cjk_font" ]; then
     set -- "$@" --input "cjk=$cjk_font"
   fi
-  if [ -n "${PAPER_DATE:-}" ]; then
-    set -- "$@" --input "paper-date=$PAPER_DATE"
-  fi
   "$typst_bin" compile --root "$repository" --input "lang=$locale" "$@" \
     "$repository/paper/main.typ" "$stage/$filename"
 }

@@ -1,6 +1,6 @@
 == Ordinary variables and explicit cuts in local systems <cubical-open-system-cuts>
 
-In `CubicalOpenSystemCuts`, an ordinary context is a list of formed families, with a typed variable for each position. An environment supplies a nested expression in the indicated family at each variable. Open expressions admit the registered operations, point systems, guarded compositions, and an explicit cut. The body of a cut uses the extended ordinary context, with a new variable for the argument. A side of a composition uses the same ordinary variables at one extra dimension. Instantiating the side reindexes the ordinary arguments along weakening, leaving the fresh dimension free for the side calculation.
+An ordinary context is a list of formed families, with a typed variable for each position. An environment supplies a nested expression in the indicated family at each variable. Open expressions admit the registered operations, point systems, guarded compositions, and an explicit cut. The body of a cut uses the extended ordinary context, with a new variable for the argument. A side of a composition uses the same ordinary variables at one extra dimension. Instantiating the side reindexes the ordinary arguments along weakening, leaving the fresh dimension free for the side calculation.
 
 When compiling a cut, instantiate the argument and substitute that expression at the added variable of the body. A registered binary rule checks both the instantiated argument and the substituted body. Its result is the right operand, in the actual output family. This keeps the argument check even when the added variable is unused. At a fixed signed cube the resulting inference succeeds exactly when both premises succeed, and it returns the literal code of the substituted body. The resulting nested program compiles to a ready graph and reduces by principal cuts to that code atom.
 
@@ -18,7 +18,7 @@ A simultaneous substitution assigns an open expression in a target context to ea
 
 *Proof.* Induct jointly on expressions, composition sides, and point branches. Variable lookup gives the composed entry. Typed renaming commutes exactly with environment lookup, so lifting through a cut keeps its fresh variable and relates the substituted argument at all probes. On a side, the staged signed substitution theorem compares weakening a replacement before instantiation with weakening its instantiated value. Environment congruence then applies under the bound dimension. For registered operations and local systems, the comparison of instantiated operands preserves the checks and the resulting member. $square$
 
-The executable fixture in `CubicalOpenSystemSubstitution` uses a bound Boolean and two ordinary variables in a cap and a guarded side. Both routes return seven at the exposed endpoint. An incompatible replacement is rejected there, and hiding the side leaves the cap result seven.
+The example uses a bound Boolean and two ordinary variables in a cap and a guarded side. Both routes return seven at the exposed endpoint. An incompatible replacement is rejected there, and hiding the side leaves the cap result seven.
 
 === Laws of simultaneous substitution
 
@@ -26,13 +26,13 @@ Identity substitution fixes the written expression, including the two kinds of b
 
 *Proof.* Under a fresh ordinary variable, lifting identity fixes that variable and leaves all older variables unchanged. Weakening identity along a bound composition coordinate also leaves the variables unchanged. These equations give literal identity by induction. For composition, the fusion theorem evaluates each composite replacement in the two successive environments. Applying environment congruence gives the assertion for arbitrary expressions. Both bracketings reduce to the same three successive environment actions. $square$
 
-The ordinary beta rule retains the argument check and then checks the body with a single capture-avoiding substitution. In `CubicalOpenSystemSubstitutionLaws`, two nested cuts feed a composition whose cap reads the bound variables and whose guarded side reads the free ones. Three successive substitutions and either bracketing of their composite yield seven at the exposed endpoint. The same endpoint gives seven after beta substitution into the first cut's body.
+The ordinary beta rule retains the argument check and then checks the body with a single capture-avoiding substitution. Two nested cuts feed a composition whose cap reads the bound variables and whose guarded side reads the free ones. Three successive substitutions and either bracketing of their composite yield seven at the exposed endpoint. The same endpoint gives seven after beta substitution into the first cut's body.
 
 === Mixing ordinary and signed substitution
 
 A mixed substitution changes cube coordinates and then supplies typed ordinary replacements at the new cube. Two environments are aligned along it when each instantiated replacement agrees with the corresponding original entry at every composite probe. Under this condition, first substituting ordinary terms and then pulling the cube has the same acceptance and actual member as first pulling the term and each replacement and then substituting. The ordinary beta rule keeps the argument check at the pulled probe.
 
-The composite of two mixed substitutions uses the composite cube map and substitutes the later replacements into the pulled earlier replacements. The entrywise fusion theorem shows that alignment is preserved by this composition. Each route therefore reads the original expression at the same composite probe. This proves the identity and associativity laws for the interpreted action, including comparison along equivalent cube representatives. In `CubicalOpenSystemMixedSubstitution`, three mixed substitutions change context lengths from two to one to two to zero. Successive execution and both bracketings of the composite check the same guarded cut and return seven.
+The composite of two mixed substitutions uses the composite cube map and substitutes the later replacements into the pulled earlier replacements. The entrywise fusion theorem shows that alignment is preserved by this composition. Each route therefore reads the original expression at the same composite probe. This proves the identity and associativity laws for the interpreted action, including comparison along equivalent cube representatives. Three mixed substitutions change context lengths from two to one to two to zero. Successive execution and both bracketings of the composite check the same guarded cut and return seven.
 
 === Mixed composition in independent target environments
 
@@ -40,7 +40,7 @@ The action law for mixed substitutions holds in every well-typed target environm
 
 *Proof.* Induct on open expressions, sides and point branches. A variable reads the same target entry on both routes. Signed reindexing and lexical renaming commute literally, so shifting replacements past a cut binder commutes with reindexing. For a side, weakening followed by the lifted map and the exterior map followed by weakening give the same composite cube map. The open reindexing theorem then gives equal observations of the replacement terms at all probes in the target environment. Environment congruence and substitution fusion give the side comparison. Combining reindexing composition, interchange and ordinary substitution fusion yields the mixed action law. Entrywise comparison gives associativity. $square$
 
-In `CubicalOpenSystemUnrestrictedMixed`, a zero-dimensional source acquires a new coordinate. Its target environment is defined at only one endpoint. Both endpoints have the same composite probe to the zero cube, so no source environment aligns with this target. Successive mixed actions and their composite both accept with seven at the defined endpoint and reject at the other.
+A zero-dimensional source acquires a new coordinate. Its target environment is defined at only one endpoint. Both endpoints have the same composite probe to the zero cube, so no source environment aligns with this target. Successive mixed actions and their composite both accept with seven at the defined endpoint and reject at the other.
 
 === Reusing the checked cut argument
 
@@ -50,7 +50,7 @@ The previous compiler substitutes an expression for the added variable. An alter
 
 *Proof.* Start with any completed argument store. At each further probe the stored value restricts to the interpretation of its renamed code. Stability of successful elaboration identifies this with the result of checking the original argument along the composite probe. The other environment entries agree by signed reindexing. The open substitution theorem now compares the bodies, including their coverage and overlap checks. At the identity probe the selected continuation either rejects or schedules a checked graph whose stored root is its actual interpreted result. If the original argument rejects, both evaluations reject before checking the body. The scheduler counts the argument graph once by the ready trace's pending-node invariant. $square$
 
-The executable example in `CubicalOpenCutReadback` reads one computed value from both a cap and a guarded side, obtaining seven also at a reversed endpoint. It checks rejection both for an unused invalid argument and for an invalid continuation. The theorem concerns the outer cut and compares interpreted results, allowing the two evaluators to use different codes for the same member.
+The executable example reads one computed value from both a cap and a guarded side, obtaining seven also at a reversed endpoint. It checks rejection both for an unused invalid argument and for an invalid continuation. The theorem concerns the outer cut and compares interpreted results, allowing the two evaluators to use different codes for the same member.
 
 === Recursive cut evaluation in signed charts
 
@@ -60,7 +60,7 @@ The evaluator carries the source expression, its accumulated signed map, and an 
 
 *Proof.* Compare terms, sides and point branches simultaneously. At a variable use agreement of the environments along the accumulated map. For a chart, pull this agreement back before lifting to a side's bound dimension. For a cut, first compare arguments. A rejected argument rejects the cut. A successful argument yields a stored value whose restriction along each probe agrees with direct checking, by stability of successful elaboration. The induction hypothesis now applies to the body in the extended environment. The old binary cut check returns that body's member. Stability of the actual output under signed substitution follows from the comparison with direct inference. In each selected graph the number of pending nodes decreases at every ready step. Reachable terminal stores are unique, so arbitrary completed schedules select the same stored arguments, checked program and terminal code. The final checked program reduces by principal contractions to its code atom. $square$
 
-`CubicalRecursiveOpenCutEvaluation` checks a nested cut in the argument and another inside a guarded side. Reversing the exterior dimension and selecting the active endpoint still yields seven. An invalid nested cut is rejected when its guard is active. At the other endpoint the side is absent and the cap gives seven.
+The construction checks a nested cut in the argument and another inside a guarded side. Reversing the exterior dimension and selecting the active endpoint still yields seven. An invalid nested cut is rejected when its guard is active. At the other endpoint the side is absent and the cap gives seven.
 
 === Small-step execution of recursive ordinary cuts
 
@@ -70,7 +70,7 @@ The executable process suspends each source preparation step. A successful cut a
 
 *Proof.* Assign budget one to a return value and add one for a suspended preparation. For a graph with $n$ nodes use $n+2$ plus the budget of the continuation selected by its canonical root. Once the graph is running, use the number of pending nodes and one return step in place of $n+2$. A completed store has the canonical root, so passing its actual value to the continuation preserves the selected budget. Every transition consumes exactly one unit. The interpreted result is invariant on transitions and every terminal state is a returned value. Hence paths join at that value and each complete path exhausts the same budget. Induct on expressions, sides and point branches to compare this lowering with recursive evaluation. Chart lists are processed in order and a cut starts its body only after a read from its argument graph. The recursive comparison theorem then gives direct inference and the signed substitution equation. $square$
 
-The executable check in `CubicalRecursiveOpenCutMachine` evaluates both endpoints of a guarded side containing another cut. Both give seven and the active side takes more steps. An invalid inner cut is rejected at the active endpoint. At the inactive endpoint the cap still gives seven.
+The executable check the construction evaluates both endpoints of a guarded side containing another cut. Both give seven and the active side takes more steps. An invalid inner cut is rejected at the active endpoint. At the inactive endpoint the cap still gives seven.
 
 === Interleaving independent premises
 
@@ -82,7 +82,7 @@ A binary rule prepares both premises independently. A composition does the same 
 
 Two source terms agree in acceptance and interpreted member in every environment and at every signed probe exactly when their parallel executions join at each such environment and probe. In one direction, any partial runs complete to the same returned value. In the other direction, result invariance along each path to a common state forces equality of the observations. In particular this applies to the mixed substitution equations above.
 
-The fixture in `CubicalParallelOpenCutMachine` exhibits two distinct successors of a composition with ordinary cuts in the cap and in a guarded side. Taking the other branch step joins that fork. Both endpoints return seven, with extra steps at the endpoint where the side is active.
+The fixture the construction exhibits two distinct successors of a composition with ordinary cuts in the cap and in a guarded side. Taking the other branch step joins that fork. Both endpoints return seven, with extra steps at the endpoint where the side is active.
 
 === Transport of the strict source cut
 
@@ -100,7 +100,7 @@ Allow the strict principal contraction in every expression context, including ei
 
 The principal observation equation and contextual congruence preserve observations along a whole path. Hence both cut-free descendants agree with the original term. Their evaluations join by the execution theorem. For transport of a contextual step, induct through its location, lifting the mixed substitution across an ordinary cut binder or a composition coordinate as required. At the principal occurrence use the strict residual equation above. This produces a literal target step with the prescribed observation. $square$
 
-The example in `CubicalOpenSourceCutReduction` eliminates cuts from both a cap and a nested guarded system, including a cut that uses its variable twice. The cut-free expression returns seven. An invalid unused argument is still rejected after normalization.
+The example eliminates cuts from both a cap and a nested guarded system, including a cut that uses its variable twice. The cut-free expression returns seven. An invalid unused argument is still rejected after normalization.
 
 === Duplication of argument reductions
 
@@ -114,9 +114,9 @@ An open expression is strict here when each embedded closed expression and each 
 
 For strict replacements, weakening then applying the lifted map gives exactly the same replacement syntax as applying the exterior map then weakening. The two composite cube maps are literally equal, and literal composition identifies their two implementations. At a cut binder the corresponding comparison follows from literal lexical renaming. Induction then gives literal interchange of ordinary substitution and signed reindexing. Every contextual source step and finite path in the strict fragment transports literally under signed reindexing and under ordinary substitution by strict replacements.
 
-For a principal peak that reduces the argument first, copy the transported argument path into every bound occurrence. For a peak that reduces the body first, apply the literal substitution theorem to that body step. In both cases the two routes reach the same written strict reduct. `CubicalOpenSourceStrictAction` checks both peaks with actual steps through a composition side.
+For a principal peak that reduces the argument first, copy the transported argument path into every bound occurrence. For a peak that reduces the body first, apply the literal substitution theorem to that body step. In both cases the two routes reach the same written strict reduct. The construction checks both peaks with actual steps through a composition side.
 
-*Theorem.* Ordinary source contractions on strict terms are literally confluent, and a cut-free normal form is unique as written syntax. For a local fork, induct on its two contextual positions. Disjoint children commute by contracting the other child, and contractions in the same child join by induction before rebuilding their context. The two principal overlaps are the argument and body cases just established. The induction includes sides and point branches. Strictness is preserved by every contraction, so the strict subtype inherits the well-founded source relation. Newman's lemma gives a common written reduct for arbitrary paths. If both endpoints are cut-free, their common reduct is each endpoint. $square$ The formal proof is in `CubicalOpenSourceStrictConfluence`.
+*Theorem.* Ordinary source contractions on strict terms are literally confluent, and a cut-free normal form is unique as written syntax. For a local fork, induct on its two contextual positions. Disjoint children commute by contracting the other child, and contractions in the same child join by induction before rebuilding their context. The two principal overlaps are the argument and body cases just established. The induction includes sides and point branches. Strictness is preserved by every contraction, so the strict subtype inherits the well-founded source relation. Newman's lemma gives a common written reduct for arbitrary paths. If both endpoints are cut-free, their common reduct is each endpoint. $square$ The formal proof is.
 
 === Source normalization with checked cubical readback <cubical-source-checked-readback>
 
@@ -126,7 +126,7 @@ A selector scans a source expression with an empty ordinary environment and retu
 
 *Proof.* Use the ordinary cut weight as the first coordinate of a lexicographic measure. Use the number of nontrivial source nodes for the second, with zero for already read code atoms and variables. An ordinary contraction decreases the first coordinate. A principal readback replaces a positive contribution to the second coordinate by zero, and also replaces the cut weight by zero at that position. In context the second coordinate decreases by addition. The first cannot increase, because the weight of a cut body is monotone in its argument's assigned weight. Thus every step decreases the pair. Search through the written constructors and reject a local readback when selection or checking fails. The search visits every permitted position and proves that an absent result certifies a terminal. Recursion on the pair gives the normalizer. The readback observation equation and the strict cut equation both extend to all contextual positions. Induction on paths, followed by the execution join theorem, gives the comparisons of terminals and machine runs. $square$
 
-In `CubicalOpenSourceComputationNormalizer`, a cut copies an argument computed by a registered composition. Reading back that argument first or contracting the cut first gives a literal fork which joins at the same code for seven. The executable normalizer on this example reaches this atom.
+A cut copies an argument computed by a registered composition. Reading back that argument first or contracting the cut first gives a literal fork which joins at the same code for seven. The executable normalizer on this example reaches this atom.
 
 === Specialization with a partial ordinary environment <cubical-open-source-specialization>
 
@@ -136,13 +136,13 @@ Fix a typed partial assignment of ordinary computations. Complete it with any as
 
 *Proof.* Instantiating the substitution in a fallback environment gives exactly the completed environment, entry by entry. Substitution fusion and preservation along the certified source path then give the same acceptance and actual member. Pointwise observation congruence also permits equivalent representations of the assigned entries. The installation transition occurs once. After it the two-coordinate source measure strictly decreases, so all contextual schedules terminate. Observation invariance along paths identifies their terminal observations. For the two partial assignments, completion of the combined assignment is literal composition of completions. Signed pullback commutes with completion and with reindexing each replacement. Use the mixed interchange theorem for independently supplied target environments and the signed observation theorem for already normalized residuals. $square$
 
-In `CubicalOpenSourceSpecialization`, one ordinary entry supplies seven to a guarded composition. Specialization replaces the composition with a code atom and keeps the other variable in the result. Assigning three or twelve to that variable gives ten or nineteen. Installing the late assignment three in a second specialization produces the same ten.
+One ordinary entry supplies seven to a guarded composition. Specialization replaces the composition with a code atom and keeps the other variable in the result. Assigning three or twelve to that variable gives ten or nineteen. Installing the late assignment three in a second specialization produces the same ten.
 
 === Readback after a signed pull
 
 A successful closed selection can be pulled before it is evaluated. At the target cube, the independently supplied ordinary environment needs to match only the pulled assignments in the partial environment, by interpreted observations at every probe. The selected computation and the actual instantiation then agree. Induction on the selector proves this comparison. In a cut, the checked argument supplies the corresponding new ordinary entry. On a side, weakening before the lifted map and weakening after the exterior map denote the same composite probe.
 
-A checked read therefore returns the restriction of its source member, and contextual readback preserves that observation in arbitrary target environments. Together with source cut transport this compares whole computation paths. Specializing and normalizing before a signed pull gives the same observations as pulling the assignments and then specializing and normalizing. In `CubicalOpenSourceReadbackPull`, the assigned computation reads eight while an unassigned target entry is available at only one endpoint. No source environment can pull back to that target environment. Both specialization routes return thirteen at the defined endpoint and reject at the other.
+A checked read therefore returns the restriction of its source member, and contextual readback preserves that observation in arbitrary target environments. Together with source cut transport this compares whole computation paths. Specializing and normalizing before a signed pull gives the same observations as pulling the assignments and then specializing and normalizing. The assigned computation reads eight while an unassigned target entry is available at only one endpoint. No source environment can pull back to that target environment. Both specialization routes return thirteen at the defined endpoint and reject at the other.
 
 === Canonical normal atoms in dimension-only contexts <cubical-dimension-only-canonical>
 
@@ -152,7 +152,7 @@ Take an empty ordinary context with arbitrary dimension names. Suppose the sourc
 
 *Proof.* Selection is total in an empty ordinary context. More generally a total table of available entries stays total after weakening a side or extending by the selected argument of a cut. Hence structural selection succeeds and gives the actual instantiation. Readback at the identity is then the source check. Acceptance persists along every path, so a terminal of positive readback size would admit a root read. The only zero-size form available in the empty ordinary context is a code atom. For atoms, the identity observation is the interpreted member, and every other observation is its restriction. Thus the native code test on the normal atoms gives exactly the all-probe comparison. Faithfulness identifies the actual atom codes, yielding a literal join. For signed reindexing, the reindexed path has equal endpoint observations by the readback pull theorem. Successful checking is stable under restriction, and the same terminal argument gives the literal join in the target cube. The target normal code is the renamed source normal code by comparison of their interpreted members. $square$
 
-`CubicalClosedSourceCanonical` checks a guarded natural-number box and an ordinary cut into it by executable normalization. It proves faithfulness for the dimension-dependent vertex codes and for the registered dependent function tables, whose reifier reads the original table from its actual section. The vertex example preserves the literal renamed code after reversal.
+The construction checks a guarded natural-number box and an ordinary cut into it by executable normalization. It proves faithfulness for the dimension-dependent vertex codes and for the registered dependent function tables, whose reifier reads the original table from its actual section. The vertex example preserves the literal renamed code after reversal.
 
 === Ordinary support of source selection <cubical-ordinary-source-support>
 
@@ -160,13 +160,13 @@ Mark each ordinary variable as available or missing. A variable requires its own
 
 *Proof.* Induct on expressions, sides and point branches. Weakening carries available values to another cube and leaves their marks unchanged. The selected argument of a cut always supplies an available entry to the body. The same induction shows that signed reindexing preserves the test, and simultaneous substitution computes it by replacing each source mark by the test of its replacement. At a strict principal cut, a missing argument makes both sides fail. An available argument gives the body exactly the mark already used at the binding site. A checked read replaces a supported computation in the empty assignment by an atom, so both sides are supported for every assignment. These equations extend to every contextual path. Installing a partial assignment replaces the mask by the union of its known slots and the remaining available slots. Subsequent normalization preserves this exact availability test. $square$
 
-`CubicalOpenSourceSupport` verifies the equations for selecting computations independently of a particular supply of codes.
+The construction verifies the equations for selecting computations independently of a particular supply of codes.
 
 === Literal transport of faithful readback
 
 Suppose equality of actual members in the target family reflects literal code equality. The pulled selector still succeeds by the ordinary support theorem. Compare the two selected computations directly under their partial assignments. At a variable compare only the entries that were selected. At a cut use the two selected arguments to extend the assignments, and at a side compare the weakened assignments using commutation of the lifted signed map with weakening. The resulting checked terms have equal interpreted values at every probe. Faithfulness identifies the target code with the written restriction of the source code.
 
-The read size is invariant under coordinate substitution. A contextual read remains an actual read step when each subexpression’s result family is faithful at its target dimension. A side uses the condition one dimension higher. `CubicalOpenSourceReadbackLiteral` checks such a step under both a cut and a side binder in the vertex-label family, where reversal followed by an endpoint turns the free label into a constant true line.
+The read size is invariant under coordinate substitution. A contextual read remains an actual read step when each subexpression’s result family is faithful at its target dimension. A side uses the condition one dimension higher. The construction checks such a step under both a cut and a side binder in the vertex-label family, where reversal followed by an endpoint turns the free label into a constant true line.
 
 
 === Literal joins at a readable root <cubical-readable-source-peaks>
@@ -175,7 +175,7 @@ Assume a source expression has a successful closed read at its identity cube and
 
 *Proof.* Compare the optional closed selections on related partial assignments, which give matching failures or terms with the same checked shape at every signed probe. Ordinary substitution preserves this comparison when each replacement selects a related result. Under a cut the assignments extend by related selected arguments. Under a side they weaken together, using the signed comparison above. This gives preservation for the principal cut and its contextual closures. For a principal read, success in the empty assignment persists under any partial extension, and restriction of the accepted code gives the same checked observation. Composing these comparisons and using faithfulness gives literal equality of the optional reads along the whole path. A positive-size endpoint contracts to the code atom. At size zero, successful closed selection forces an atom, whose code agrees by faithfulness. $square$
 
-Both kinds of source step transport literally under signed substitution under their respective code hypotheses. In the Lean example, reading a guarded argument before its cut and contracting the cut before reading give the same literal atom in a nonempty ordinary context.
+Both kinds of source step transport literally under signed substitution under their respective code hypotheses. For example, reading a guarded argument before its cut and contracting the cut before reading give the same literal atom in a nonempty ordinary context.
 
 === Literal confluence of mixed source computations <cubical-mixed-source-confluence>
 
@@ -189,13 +189,13 @@ If the argument takes a readback step, transport that step through each ordered 
 
 For all remaining positions, steps in distinct children commute, and steps in one child join by induction before rebuilding the context. Both kinds of step preserve strict signed action and all-dimensional faithfulness. A fresh code atom has literal signed composition because the two renamed codes interpret as the same actual restricted member. The combined lexicographic measure gives strong normalization on this preserved subtype. Newman’s lemma now gives literal confluence for all paths and uniqueness of terminal syntax. $square$
 
-`CubicalOpenSourceReadbackSubstitution` verifies the body peak, and `CubicalOpenSourceReadbackDuplication` verifies the argument peak. In the open example of `CubicalOpenSourceMixedConfluence`, a guarded argument can be read before the cut or copied by contracting the cut first. The source still references an ordinary variable, so the root cannot select a closed calculation. The two actual paths join, and supplying eleven for the variable gives eleven.
+The construction joins the body and argument peaks. In the open example, a guarded argument can be read before the cut or copied by contracting the cut first. The source still references an ordinary variable, so the root cannot select a closed calculation. The two actual paths join, and supplying eleven for the variable gives eleven.
 
 === Literal normalization under mixed actions
 
 Let the source be strict and faithful, and let the ordinary replacement table preserve those conditions. Every path of cuts and reads transports to an actual path by the mixed action. Apply literal signed transport and then literal ordinary substitution to each step in the path.
 
-The written mixed actions compose literally on strict terms. Inserting an initial normalization before an action, or inserting normalization between successive actions, gives the same final written normal form as acting by the composite and normalizing once. The transported original path reaches the acted-on intermediate normal form. Extend it to a terminal expression and apply literal normal-form uniqueness. In `CubicalOpenSourceNormalizedAction`, reversal and endpoint restriction act on a guarded cut while the ordinary context changes from one variable to two and then to none. Both routes give the same written normal expression, which returns eleven.
+The written mixed actions compose literally on strict terms. Inserting an initial normalization before an action, or inserting normalization between successive actions, gives the same final written normal form as acting by the composite and normalizing once. The transported original path reaches the acted-on intermediate normal form. Extend it to a terminal expression and apply literal normal-form uniqueness. Reversal and endpoint restriction act on a guarded cut while the ordinary context changes from one variable to two and then to none. Both routes give the same written normal expression, which returns eleven.
 
 === Faithful quotient of registered open source <cubical-faithful-open-quotient>
 
@@ -207,7 +207,7 @@ For each code language and cube, identify two codes when they denote the same ac
 
 Transport a unary rule by its actual natural map. For a binary rule, compare on representatives and verify independence using equality of the actual operands and the validity criterion. This lifts the written term compiler and the contextual environment. Quote a stored leaf as a code atom denoting its actual stored member. The syntax retains compositions, guarded systems, variables and ordinary cuts. Induction through the signed chart elaborator shows that finite charts, row tests and the selected point row are preserved, with each result code replaced by its class. Ordinary instantiation commutes with quotation, including weakening under a side and environment extension at a cut. This proves the check equation. Strictness follows by structural induction using literal signed composition of the quotiented codes. Together with faithful classes it gives the hypotheses of mixed source confluence. $square$
 
-`CubicalFaithfulOpenInference` checks a guarded open program with an ordinary cut and a registered binary rule, before and after normalization in the faithful presentation. Both runs return the same interpreted value at the selected endpoint.
+The construction checks a guarded open program with an ordinary cut and a registered binary rule, before and after normalization in the faithful presentation. Both runs return the same interpreted value at the selected endpoint.
 
 === Transport and reflection of source reductions <cubical-faithful-source-simulation>
 
@@ -219,7 +219,7 @@ Quotation commutes literally with lexical renaming, ordinary substitution and si
 
 Quotation of a mixed action is the mixed action of the quoted substitution. The literal mixed transport theorem therefore moves any quoted path to the final context. Reflecting that transported path gives an actual source reduction after the original mixed substitution. Its endpoint has the same quotation as the mixed substitution of the original endpoint.
 
-`CubicalFaithfulSourceSimulation` proves these path and terminal properties for all the registered open syntax.
+The construction proves these path and terminal properties for all the registered open syntax.
 
 === Cut elimination on source classes <cubical-faithful-class-cut-elimination>
 

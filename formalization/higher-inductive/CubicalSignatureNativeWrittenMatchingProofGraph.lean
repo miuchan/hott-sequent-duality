@@ -1,0 +1,329 @@
+import CubicalSignatureNativeComposedMatchingProofMotion
+import CubicalSignatureNativePrefixUniverseTerminal
+import CubicalSignatureNativeResolvedCodeIdentityPathGeometry
+
+namespace NatCubical.Glue.Sections.SignatureNativeWrittenMatchingProofGraph
+
+open BoundSides (CubeSub)
+open BasedIdentity (PointedFamily)
+open SignatureIdentityCompiler (Binder Context)
+open SignatureKaposiKovacsSyntax (Host Scope RawTerm)
+open SignatureNativePrefixCodeJSource (Elimination)
+open SignatureNativeMixedPrefixes (Prefix)
+open SignatureNativePrefixExpressions (Shape)
+open SignatureNativePrefixUniverseModels (Model matchingTarget)
+open SignatureNativePrefixUniverseTerminal (terminalAt)
+open SignatureNativeComposedMatchingProofMotion
+  (Reads checkedWhole checkedWhole_reads checkedWhole_replays binderWhole)
+open SignatureNativeCheckedWholeProofAlignment (Alignment upper)
+open PrincipalMatching.DecodedConstructors.ProfileCompiler.Independent.PrefixLimits.CoverModels
+
+universe u
+
+noncomputable section
+
+variable {B : Context.{u}} {P : Prefix B} {arity : Shape P.paths}
+  {X Y : (P.adjoinUniverse arity).models.Obj}
+
+section Graph
+
+variable {old : P.models.Obj} {host : Host.{u}} {scope : Scope.{u}}
+  {start motive method reached proof : RawTerm}
+  (checked : Elimination host scope start motive method reached proof)
+  (lexical : Map (arity.space old) scope.total)
+
+/-- The actual unit display over the final arity carries the graph of
+    the kernel's selected whole proof. -/
+def reader : FamilyMap (terminalAt arity old).projection checked.binder.forget lexical where
+  value := ((terminalAt arity old).projection.thenMap lexical).thenMap checked.selected.arguments.identity
+  over point := checked.selected.arguments.parameter_at (lexical.apply point.1)
+
+theorem reader_whole :
+    (reader checked lexical).value.thenMap (binderWhole checked.first.name) =
+      ((terminalAt arity old).projection.thenMap lexical).thenMap (checkedWhole checked) :=
+  congrArg (fun name => ((terminalAt arity old).projection.thenMap lexical).thenMap name) (checkedWhole_reads checked)
+
+/-- The graph is faithful over the actual arity even when the proof
+    binder itself contains more than this selected proof. -/
+theorem graph_ext {d : Nat} {a b : (terminalAt arity old).total.At d}
+    (base : (terminalAt arity old).projection.apply a = (terminalAt arity old).projection.apply b) :
+    a = b :=
+  Sigma.ext base (heq_of_eq (Subsingleton.elim (α := PUnit.{u+1}) _ _))
+
+variable {A : Context.{u}} (arrow : (P.adjoinUniverse arity).models.Hom X (terminalAt arity old))
+  (name : Map A X.total) (base : Map A (arity.space X.old))
+  (over : name.thenMap X.projection = base)
+
+include over in
+/-- Evaluate a whole checked graph proof after any actual native arrow
+    landing in the final unit display. -/
+theorem incoming_whole :
+    ((name.thenMap arrow.value.value).thenMap (reader checked lexical).value).thenMap (binderWhole checked.first.name) =
+      ((base.thenMap (arity.change arrow.old)).thenMap lexical).thenMap (checkedWhole checked) := by
+  have projected : (name.thenMap arrow.value.value).thenMap (terminalAt arity old).projection =
+      base.thenMap (arity.change arrow.old) :=
+    Map.equal_of_apply_eq fun point => (arrow.value.over (name.apply point)).trans
+      (congrArg (fun map => (arity.change arrow.old).apply (map.apply point)) over)
+  exact (congrArg (fun nameRead => (name.thenMap arrow.value.value).thenMap nameRead) (reader_whole checked lexical)).trans
+    (congrArg (fun map => (map.thenMap lexical).thenMap (checkedWhole checked)) projected)
+
+variable (after : Map A X.total) (afterOver : after.thenMap X.projection = base)
+
+include over afterOver in
+theorem incoming_equal :
+    name.thenMap arrow.value.value = after.thenMap arrow.value.value :=
+  Map.equal_of_apply_eq fun point => graph_ext (arity := arity) (old := old)
+    ((arrow.value.over (name.apply point)).trans
+      ((congrArg (fun map => (arity.change arrow.old).apply (map.apply point)) (over.trans afterOver.symm)).trans
+        (arrow.value.over (after.apply point)).symm))
+
+end Graph
+
+section Replay
+
+open SignatureKaposiKovacsExternalParameterReplay (ScopeChange)
+open SignatureNativeAnchoredJCheckedRequests (Written Checked)
+open SignatureNativeAnchoredJRequestReplay (Replayed)
+
+variable {old : P.models.Obj} {source target : Host.{u}} {earlier later : Scope.{u}}
+  (move : ScopeChange earlier later) {written : Written} (original : Checked source earlier written)
+  (replayed : Replayed (target := target) move original)
+  (lexical : Map (arity.space old) later.total)
+  {A : Context.{u}} (arrow : (P.adjoinUniverse arity).models.Hom X (terminalAt arity old))
+  (before after : Map A X.total) (base : Map A (arity.space X.old))
+  (beforeOver : before.thenMap X.projection = base) (afterOver : after.thenMap X.projection = base)
+
+private abbrev finalLexical := (base.thenMap (arity.change arrow.old)).thenMap lexical
+
+include beforeOver afterOver in
+/-- The two original whole-proof read equations are generated by the
+    actual checked lexical replay and the final graph, including every
+    clock substitution and the original source lexical chart. -/
+theorem replay_observations :
+    (((before.thenMap arrow.value.value).thenMap (reader replayed.checked.call lexical).value).thenMap
+      (binderWhole replayed.checked.call.first.name) =
+        ((finalLexical lexical arrow base).thenMap move.rename.change).thenMap (checkedWhole original.call)) ∧
+    (((after.thenMap arrow.value.value).thenMap (reader replayed.checked.call lexical).value).thenMap
+      (binderWhole replayed.checked.call.first.name) =
+        (finalLexical lexical arrow base).thenMap (checkedWhole replayed.checked.call)) :=
+  ⟨(incoming_whole replayed.checked.call lexical arrow before base beforeOver).trans
+      (congrArg ((finalLexical lexical arrow base).thenMap) (checkedWhole_replays move original replayed)),
+    incoming_whole replayed.checked.call lexical arrow after base afterOver⟩
+
+end Replay
+
+section Earlier
+
+variable {host : Host.{u}} {scope : Scope.{u}} {start motive method reached proof : RawTerm}
+  (checked : Elimination host scope start motive method reached proof)
+  {G : Context.{u}} (code : Map G russellUniverse.{u})
+  (opening : Map X.total scope.total) (previous : Map (arity.space X.old) G)
+  (endCode : Map (arity.space X.old) russellUniverse.{u})
+  (lower : opening.thenMap checked.first.name = (X.projection.thenMap previous).thenMap code)
+  (higher : opening.thenMap checked.selected.reached.name = X.projection.thenMap endCode)
+
+private abbrev whole := opening.thenMap (checkedWhole checked)
+private abbrev parameter := X.projection.thenMap previous
+
+include lower in
+private theorem starts {d : Nat} (p : X.total.At d) :
+     russellUniverse.restrict ((whole checked opening).apply p) (CubeSub.close false) =
+       code.apply ((parameter previous).apply p) :=
+  (checked.selected.line.end_at (opening.apply p) false).trans
+    (congrArg (fun m => m.apply p)
+      ((congrArg opening.thenMap checked.selected.left_face).trans lower))
+
+/-- Read a checked proof in the original earlier context. The surface
+    conversions supply its endpoints after the two declared lexical
+    classifiers are factored through the earlier argument. -/
+def earlierReader : FamilyMap X.projection (Binder.codes code).forget previous where
+  value := ⟨fun p => PointedFamily.constantPath code ((parameter previous).apply p)
+      ((whole checked opening).apply p) (starts checked code opening previous lower p),
+    fun p sub =>
+      (PointedFamily.constantPath_restrict code ((parameter previous).apply p) ((whole checked opening).apply p)
+        (starts checked code opening previous lower p) sub).trans
+        (PointedFamily.Based.equal ((parameter previous).natural p sub)
+          (Sigma.ext (congrArg (fun value => G.restrict value CubeSub.weaken) ((parameter previous).natural p sub))
+            (heq_of_eq ((whole checked opening).natural p sub))))⟩
+  over _ := rfl
+
+theorem earlier_whole :
+    (earlierReader checked code opening previous lower).value.thenMap (binderWhole code) = whole checked opening :=
+  rfl
+
+include higher in
+theorem earlier_upper :
+    (earlierReader checked code opening previous lower).value.thenMap (upper code) = X.projection.thenMap endCode :=
+  Map.equal_of_apply_eq fun p =>
+    (checked.selected.line.end_at (opening.apply p) true).trans
+      (congrArg (fun m => m.apply p)
+        ((congrArg opening.thenMap checked.selected.right_face).trans higher))
+
+/-- The whole-path observation of the compiled reader is faithful
+    exactly where the original checked proof distinguishes earlier
+    members over their common argument. -/
+theorem earlier_faithful_iff :
+    (∀ {d} {a b : X.total.At d}, X.projection.apply a = X.projection.apply b →
+      (earlierReader checked code opening previous lower).value.apply a =
+        (earlierReader checked code opening previous lower).value.apply b → a = b) ↔
+    (∀ {d} {a b : X.total.At d}, X.projection.apply a = X.projection.apply b →
+      (whole checked opening).apply a = (whole checked opening).apply b → a = b) := by
+  constructor
+  · intro reflects d a b base same
+    apply reflects base
+    have chart := congrArg previous.apply base
+    exact PointedFamily.Based.equal chart
+      (Sigma.ext (congrArg (fun point => G.restrict point CubeSub.weaken) chart) (heq_of_eq same))
+  · intro reflects d a b base same
+    exact reflects base (congrArg (binderWhole code).apply same)
+
+section Comparison
+
+variable {old : P.models.Obj}
+  (first : (P.adjoinUniverse arity).models.Hom X Y)
+  (next : (P.adjoinUniverse arity).models.Hom Y (terminalAt arity old))
+  {A : Context.{u}} (before after : Map A X.total) (base : Map A (arity.space X.old))
+  (beforeOver : before.thenMap X.projection = base) (afterOver : after.thenMap X.projection = base)
+
+private abbrev requestParameter : Map (matchingTarget (first.thenMap next)) (arity.space X.old) :=
+  (arity.change (first.thenMap next).old).pullbackForget (terminalAt arity old).projection
+
+private abbrev oldReader := (earlierReader checked code opening previous lower).value
+
+/-- Compile both endpoint read factors for the actual earlier proof
+    reader. The common final observation comes from the selected-proof
+    graph over the common original argument. -/
+def reads : Reads first next (base.thenMap previous)
+    (before.thenMap (oldReader checked code opening previous lower))
+    (after.thenMap (oldReader checked code opening previous lower)) where
+  before := before
+  after := after
+  base := base
+  beforeOver := beforeOver
+  afterOver := afterOver
+  common := incoming_equal (first.thenMap next) before base beforeOver after afterOver
+  read := oldReader checked code opening previous lower
+  previousRead := (requestParameter first next).thenMap previous
+  upperRead := (requestParameter first next).thenMap endCode
+  read_previous := rfl
+  read_upper := earlier_upper checked code opening previous endCode lower higher
+  first_exact := rfl
+  last_exact := rfl
+  previous_exact := congrArg (fun map => map.thenMap previous) beforeOver
+
+/-- Two actual original marks now align the whole proofs from the accepted
+    earlier declaration and its earlier argument and endpoint charts. -/
+def alignment (firstMarked : (P.adjoinUniverse arity).Marked first)
+    (nextMarked : (P.adjoinUniverse arity).Marked next) :
+    Alignment (base.thenMap previous)
+      (before.thenMap (oldReader checked code opening previous lower))
+      (after.thenMap (oldReader checked code opening previous lower)) :=
+  SignatureNativeComposedMatchingProofMotion.alignment first next
+    (reads checked code opening previous endCode lower higher first next before after base beforeOver afterOver)
+    nextMarked firstMarked
+
+end Comparison
+
+end Earlier
+
+section Installed
+
+open SignatureNativePrefixLexicalSites (Site)
+open SignatureNativeLocalizedDecodedPoint (Checked)
+open SignatureNativeResolvedCodeIdentityInstallation (bound ends header realized)
+open SignatureNativeResolvedCodeIdentityPathGeometry (lexicalJ)
+open SignatureNativeRawGroundCodePaths (resolvedFresh resolvedFresh_line)
+open BrownMappingPaths (paths endpoint)
+
+variable {host : Host.{u}} {scope : Scope.{u}} {site : Site P.paths scope}
+  {first last : RawTerm} (lower : Checked host site first) (higher : Checked host site last)
+  {start motive method reached : RawTerm}
+  (found : Elimination host (scope.bind (header lower higher).type) start motive method reached (.variable 0))
+  (Z : SignatureNativePrefixCodeLineModels.Model (ends lower higher))
+
+private abbrev selected := (realized lower higher Z).line
+private abbrev proofGraph := terminalAt (bound lower higher).input Z
+
+private theorem installed_line :
+    found.selected.line.substitute ((bound lower higher).chart Z) = selected lower higher Z :=
+  (congrArg (fun line => line.substitute ((bound lower higher).chart Z))
+    (lexicalJ lower higher found).symm).trans (resolvedFresh_line lower higher Z)
+
+/-- The final graph of the real fresh code-line binder reads the full
+    native classifier at its original selected common argument. -/
+theorem installed_whole :
+    (reader found ((bound lower higher).chart Z)).value.thenMap (binderWhole found.first.name) =
+      (proofGraph lower higher Z).projection.thenMap
+        (⟨(selected lower higher Z).value, (selected lower higher Z).natural⟩ :
+          Map ((bound lower higher).input.space Z) (paths russellUniverse.{u})) :=
+  (reader_whole found ((bound lower higher).chart Z)).trans
+    (Map.equal_of_apply_eq fun point => congrArg (fun line => line.value point.1) (installed_line lower higher found Z))
+
+/-- Both graph endpoint reads are the original declared classifiers,
+    with their original lexical argument chart. -/
+theorem installed_end (side : Bool) :
+    ((reader found ((bound lower higher).chart Z)).value.thenMap (binderWhole found.first.name)).thenMap
+      (endpoint russellUniverse.{u} side) = (proofGraph lower higher Z).projection.thenMap
+        ((site.chart Z.old).thenMap (if side then higher.code.name else lower.code.name)) := by
+  apply Map.equal_of_apply_eq
+  intro d point
+  refine (congrArg (fun m => (endpoint russellUniverse.{u} side).apply (m.apply point))
+    (installed_whole lower higher found Z)).trans ?_
+  refine ((selected lower higher Z).end_at point.1 side).trans ?_
+  have signedRead := congrArg (fun map => map.apply point.1) ((realized lower higher Z).line_signed side)
+  cases side <;> exact signedRead
+
+/-- The lexical start observed by the accepted J is the original
+    lower declaration restricted to its selected argument. -/
+theorem installed_start :
+    ((bound lower higher).chart Z).thenMap found.first.name =
+      (site.chart Z.old).thenMap lower.code.name :=
+  (congrArg ((bound lower higher).chart Z).thenMap found.selected.left_face.symm).trans
+    ((congrArg (fun line => line.endpoint false) (installed_line lower higher found Z)).trans
+      ((realized lower higher Z).line_signed false))
+
+/-- The lexical endpoint observed by the accepted J is the original
+    upper declaration restricted to its selected argument. -/
+theorem installed_reached :
+    ((bound lower higher).chart Z).thenMap found.selected.reached.name =
+      (site.chart Z.old).thenMap higher.code.name :=
+  (congrArg ((bound lower higher).chart Z).thenMap found.selected.right_face.symm).trans
+    ((congrArg (fun line => line.endpoint true) (installed_line lower higher found Z)).trans
+      ((realized lower higher Z).line_signed true))
+
+variable (M : Model (bound lower higher).input)
+
+private abbrev installedOpening := M.projection.thenMap ((bound lower higher).chart M.old)
+private abbrev installedPrevious := site.chart M.old.old
+
+private theorem installed_lower_chart :
+    (installedOpening lower higher M).thenMap found.first.name =
+      (M.projection.thenMap (installedPrevious lower higher M)).thenMap lower.code.name :=
+  congrArg M.projection.thenMap (installed_start lower higher found M.old)
+
+/-- Compute the earlier reader at the actual installed fresh proof
+    without supplying either lexical endpoint equation. -/
+def installedEarlierReader :
+    FamilyMap M.projection (Binder.codes lower.code.name).forget (installedPrevious lower higher M) :=
+  earlierReader found lower.code.name (installedOpening lower higher M) (installedPrevious lower higher M)
+    (installed_lower_chart lower higher found M)
+
+theorem installedEarlier_upper :
+    (installedEarlierReader lower higher found M).value.thenMap (upper lower.code.name) =
+      M.projection.thenMap ((site.chart M.old.old).thenMap higher.code.name) :=
+  earlier_upper found lower.code.name (installedOpening lower higher M) (installedPrevious lower higher M)
+    ((site.chart M.old.old).thenMap higher.code.name) (installed_lower_chart lower higher found M)
+    (congrArg M.projection.thenMap (installed_reached lower higher found M.old))
+
+theorem installedEarlier_whole :
+    (installedEarlierReader lower higher found M).value.thenMap (binderWhole lower.code.name) =
+      M.projection.thenMap
+        (⟨(selected lower higher M.old).value, (selected lower higher M.old).natural⟩ :
+          Map ((bound lower higher).input.space M.old) (paths russellUniverse.{u})) :=
+  Map.equal_of_apply_eq fun point =>
+    congrArg (fun line => line.value (M.projection.apply point)) (installed_line lower higher found M.old)
+
+end Installed
+
+end
+end NatCubical.Glue.Sections.SignatureNativeWrittenMatchingProofGraph

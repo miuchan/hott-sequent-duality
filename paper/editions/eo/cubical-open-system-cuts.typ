@@ -1,6 +1,6 @@
 == Ordinaraj variabloj kaj eksplicitaj tranĉoj en lokaj sistemoj <cubical-open-system-cuts>
 
-En `CubicalOpenSystemCuts`, ordinara kunteksto estas listo de formitaj familioj kun tipita variablo ĉe ĉiu pozicio. Medio liveras nestitan esprimon en la indikita familio por ĉiu variablo. Malfermitaj esprimoj permesas registritajn operaciojn, punktajn sistemojn, garditajn komponadojn kaj eksplicitan tranĉon. La korpo de tranĉo uzas la etenditan ordinaran kuntekston kun nova variablo por la argumento. Flanko de komponado uzas la samajn ordinarajn variablojn ĉe unu plia dimensio. Instancigo de la flanko reindicas la ordinarajn argumentojn laŭ malfortigo, lasante la freŝan dimension libera en la flanka kalkulo.
+Ekzemple, ordinara kunteksto estas listo de formitaj familioj kun tipita variablo ĉe ĉiu pozicio. Medio liveras nestitan esprimon en la indikita familio por ĉiu variablo. Malfermitaj esprimoj permesas registritajn operaciojn, punktajn sistemojn, garditajn komponadojn kaj eksplicitan tranĉon. La korpo de tranĉo uzas la etenditan ordinaran kuntekston kun nova variablo por la argumento. Flanko de komponado uzas la samajn ordinarajn variablojn ĉe unu plia dimensio. Instancigo de la flanko reindicas la ordinarajn argumentojn laŭ malfortigo, lasante la freŝan dimension libera en la flanka kalkulo.
 
 Por kompili tranĉon, instancigu ĝian argumenton kaj enmetu ĝin ĉe la nova variablo en la korpo. Registrita duargumenta regulo kontrolas kaj la instancigitan argumenton kaj la substituitan korpon. Ĝi liveras la dekstran argumenton en la efektiva eligfamilio. Tial la kontrolo de la argumento restas deviga ankaŭ kiam la korpo ne uzas ĝin. Ĉe donita signohava kubo, inferado sukcesas precize kiam ambaŭ premisoj sukcesas kaj redonas la laŭvortan kodon de la substituita korpo. La rezultanta nestita programo kompiliĝas al preta grafeo kaj per ĉefaj tranĉoj atingas tiun kodan atomon.
 
@@ -18,7 +18,7 @@ Samtempa substituo atribuas malfermitan esprimon en la celkunteksto al ĉiu vari
 
 *Pruvo.* Induktu reciproke laŭ esprimoj, flankoj de komponado kaj punktaj branĉoj. Legado de variablo donas la respondan eron de la kunmetita medio. Tipita renomado strikte komutas kun media legado. Levo en tranĉan korpon tial konservas la novan variablon kaj rilatigas la substituitajn argumentojn ĉe ĉiuj provoj. Sur flanko, la teoremo pri sinsekva signohava substituo komparas malfortigon antaŭ instancigo kun malfortigo de la instancigita valoro. Tio permesas uzi median kongruecon sub la ligita dimensio. Ĉe registritaj operacioj kaj lokaj sistemoj, la komparo de instancigitaj argumentoj konservas la kontrolojn kaj la ricevitan elementon. $square$
 
-La plenumebla ekzemplo en `CubicalOpenSystemSubstitution` uzas unu ligitan bulean valoron kaj du ordinarajn variablojn en ĉapo kaj gardita flanko. Ambaŭ procedoj liveras sep ĉe la finpunkto kie la flanko validas. Nekongrua anstataŭaĵo tie estas rifuzata, kaj kaŝi la flankon lasas la ĉapan rezulton sep.
+La ekzemplo uzas unu ligitan bulean valoron kaj du ordinarajn variablojn en ĉapo kaj gardita flanko. Ambaŭ procedoj liveras sep ĉe la finpunkto kie la flanko validas. Nekongrua anstataŭaĵo tie estas rifuzata, kaj kaŝi la flankon lasas la ĉapan rezulton sep.
 
 === Leĝoj de samtempa substituo
 
@@ -26,13 +26,13 @@ La identa substituo fiksas la skribitan esprimon kun ambaŭ specoj de ligilo. La
 
 *Pruvo.* Levo de la identa substituo sub nova ordinara variablo fiksas kaj tiun variablon kaj la antaŭajn. Malfortigo laŭ la ligita koordinato de komponado ankaŭ fiksas la ordinarajn variablojn. Indukto do donas la laŭvortan identan leĝon. Por kunmeto la kunfanda teoremo taksas ĉiun kunmetitan anstataŭaĵon laŭ la du sinsekvaj medioj. Media kongrueco transportas la egalecon al ajna malfermita esprimo. Ambaŭ krampadoj donas la samajn tri sinsekvajn mediajn agojn. $square$
 
-La ordinara β-regulo konservas la kontrolon de la argumento kaj poste kontrolas la korpon post unu substituo evitanta kapton. En `CubicalOpenSystemSubstitutionLaws` du nestitaj tranĉoj liveras valorojn al komponado. La ĉapo legas la ligitajn variablojn kaj la gardita flanko legas la liberajn. Ĉe la finpunkto kie la flanko validas, tri sinsekvaj substituoj kaj ambaŭ krampadoj de ilia kunmetaĵo liveras sep. Substitui la argumenton en la korpon de la unua tranĉo laŭ la β-regulo ankaŭ donas sep ĉe tiu finpunkto.
+La ordinara β-regulo konservas la kontrolon de la argumento kaj poste kontrolas la korpon post unu substituo evitanta kapton. Oni du nestitaj tranĉoj liveras valorojn al komponado. La ĉapo legas la ligitajn variablojn kaj la gardita flanko legas la liberajn. Ĉe la finpunkto kie la flanko validas, tri sinsekvaj substituoj kaj ambaŭ krampadoj de ilia kunmetaĵo liveras sep. Substitui la argumenton en la korpon de la unua tranĉo laŭ la β-regulo ankaŭ donas sep ĉe tiu finpunkto.
 
 === Miksado de ordinara kaj signohava substituoj
 
 Miksa substituo ŝanĝas la kubajn koordinatojn kaj poste liveras tipitajn ordinarajn anstataŭaĵojn ĉe la nova kubo. Du medioj kongruas laŭ ĝi kiam ĉiu instancigita anstataŭaĵo donas la saman observon kiel la responda origina ero ĉe ĉiuj kunmetitaj provoj. Sub tiu kondiĉo, unue substitui ordinarajn terminojn kaj poste tiri la kubon donas la saman akcepton kaj efektivan elementon kiel unue tiri la terminon kaj ĉiun anstataŭaĵon kaj poste substitui. La ordinara β-regulo plu kontrolas la argumenton ĉe la tirita provo.
 
-La kunmetaĵo uzas la kunmetitan kuban mapon kaj substituas la postajn anstataŭaĵojn en la tiritajn antaŭajn. La kunfanda teoremo aplikita al ĉiu media ero montras, ke la kunmetaĵo konservas la median kongruecon. Ĉiu procedo do legas la originan esprimon ĉe la sama kunmetita provo. Tio donas la identan kaj asociecan leĝojn por la interpretita ago kaj la komparon laŭ ekvivalentaj kubaj reprezentantoj. En `CubicalOpenSystemMixedSubstitution`, tri miksaj substituoj ŝanĝas la kuntekstlongojn de du al unu, du kaj nul. Sinsekva plenumo kaj ambaŭ krampadoj de la kunmetaĵo kontrolas la saman garditan tranĉon kaj liveras sep.
+La kunmetaĵo uzas la kunmetitan kuban mapon kaj substituas la postajn anstataŭaĵojn en la tiritajn antaŭajn. La kunfanda teoremo aplikita al ĉiu media ero montras, ke la kunmetaĵo konservas la median kongruecon. Ĉiu procedo do legas la originan esprimon ĉe la sama kunmetita provo. Tio donas la identan kaj asociecan leĝojn por la interpretita ago kaj la komparon laŭ ekvivalentaj kubaj reprezentantoj. Ekzemple, tri miksaj substituoj ŝanĝas la kuntekstlongojn de du al unu, du kaj nul. Sinsekva plenumo kaj ambaŭ krampadoj de la kunmetaĵo kontrolas la saman garditan tranĉon kaj liveras sep.
 
 === Miksa kunmeto en sendependaj celmedioj
 
@@ -40,7 +40,7 @@ La agoleĝo de miksaj substituoj validas en ĉiu tipita celmedio. Du sinsekvaj s
 
 *Pruvo.* Induktu reciproke laŭ malfermitaj esprimoj, flankoj kaj punktaj branĉoj. Variablo legas la saman celeron laŭ ambaŭ procedoj. Signohava reindico kaj leksika renomado komutas laŭvorte, do ŝovo de liberaj variabloj preter tranĉa ligilo komutas kun reindico. Sur flanko, malfortigo antaŭ la levita mapo kaj la ekstera mapo antaŭ malfortigo donas la saman kunmetitan kuban mapon. La reindica teoremo donas egalajn observaĵojn de la anstataŭaĵoj ĉe ĉiuj provoj en la celmedio. Media kongrueco kaj substitua kunfando donas la flankan komparon. Kunmeto de la reindica leĝo, la komutado kaj ordinara kunfando donas la miksan agoleĝon. Komparo de ĉiu media ero donas asociecon. $square$
 
-En `CubicalOpenSystemUnrestrictedMixed` nul-dimensia fonto ricevas novan koordinaton. La celmedio estas difinita ĉe nur unu finpunkto. Ambaŭ finpunktoj donas la saman kunmetitan provon al la nula kubo, do neniu fontmedio kongruas kun tiu celmedio. Sinsekvaj miksaj agoj kaj ilia kunmetaĵo liveras sep ĉe la difinita finpunkto kaj rifuzas ĉe la alia.
+Oni nul-dimensia fonto ricevas novan koordinaton. La celmedio estas difinita ĉe nur unu finpunkto. Ambaŭ finpunktoj donas la saman kunmetitan provon al la nula kubo, do neniu fontmedio kongruas kun tiu celmedio. Sinsekvaj miksaj agoj kaj ilia kunmetaĵo liveras sep ĉe la difinita finpunkto kaj rifuzas ĉe la alia.
 
 === Reuzo de la kontrolita tranĉargumento
 
@@ -50,7 +50,7 @@ La antaŭa tradukilo substituas esprimon por la nova variablo. Alia taksado plen
 
 *Pruvo.* Prenu iun ajn finitan argumentan memoron. Ĉe ĉiu posta provo la restrikto de la konservita valoro estas la interpreto de ĝia renomita kodo. Stabileco de sukcesa kontrolo identigas ĝin kun la rezulto de kontroli la originan argumenton laŭ la kunmetita provo. La aliaj eroj de la medio kongruas per signohava reindeksado. La teoremo pri substituo en malfermaj esprimoj tiam komparas la korpojn, inkluzive de la kontroloj de kovro kaj interkovro. Ĉe la identeca provo la daŭrigo aŭ rifuzas aŭ plenumas kontrolitan grafeon, kies konservita radiko donas la efektivan rezulton. Se la argumento estas rifuzata, ambaŭ taksadoj rifuzas antaŭ la kontrolo de la korpo. La invarianto de la nombro de atendantaj nodoj donas la precizan nombron de plenumitaj argumentaj nodoj. $square$
 
-En la plenumebla ekzemplo de `CubicalOpenCutReadback` la ĉapo kaj gardita flanko uzas la saman kalkulitan valoron kaj ricevas sep ankaŭ ĉe inversigita finpunkto. La ekzemplo kontrolas rifuzon de neuzata nevalida argumento kaj de nevalida daŭrigo. La teoremo komparas la interpretitajn rezultojn por la plej ekstera tranĉo. La taksadoj povas uzi malsamajn kodojn por la sama elemento.
+En la ekzemplo la ĉapo kaj gardita flanko uzas la saman kalkulitan valoron kaj ricevas sep ankaŭ ĉe inversigita finpunkto. La ekzemplo kontrolas rifuzon de neuzata nevalida argumento kaj de nevalida daŭrigo. La teoremo komparas la interpretitajn rezultojn por la plej ekstera tranĉo. La taksadoj povas uzi malsamajn kodojn por la sama elemento.
 
 === Rekursia tranĉtaksado en signohavaj kartoj
 
@@ -60,7 +60,7 @@ La taksilo portas la fontan esprimon, la akumulitan signohavan mapon kaj efektiv
 
 *Pruvo.* Induktu reciproke laŭ esprimoj, flankoj kaj punktaj branĉoj. Legado de variablo uzas la kongruecon de medioj laŭ la akumulita mapo. Ĉe karto, tiru reen tiun kongruecon antaŭ ol levi ĝin laŭ la ligita dimensio de flanko. Ĉe tranĉo, unue komparu la argumentojn. Rifuzita argumento rifuzigas la tranĉon. Se ĝi sukcesas, stabileco de la kontrolo certigas, ke la konservita valoro restriktiĝas al la rezulto de rekta kontrolo ĉe ĉiu posta provo. La indukta hipotezo tiam validas por la korpo en la etendita medio. La origina duargumenta regulo donas la elementon de tiu korpo. Komparo kun rekta infero donas la leĝon por signohava substituo. Ĉiu preta paŝo malpliigas la nombron de atendantaj nodoj. La atingebla fina memoro estas unika, do ĉiuj finitaj plenumordoj donas la saman konservitan argumenton, kontrolitan programon kaj finan kodon. La fina programo atingas sian kodan atomon per ĉefaj kuntiriĝoj. $square$
 
-La ekzemplo en `CubicalRecursiveOpenCutEvaluation` enhavas tranĉon interne de la argumento kaj alian en gardita flanko. Inversigi la eksteran dimension kaj elekti la aktivan finpunkton redonas sep. Nevalida interna tranĉo estas rifuzata ĉe tiu finpunkto. Ĉe la alia, kie la flanko forestas, la ĉapo redonas sep.
+La ekzemplo enhavas tranĉon interne de la argumento kaj alian en gardita flanko. Inversigi la eksteran dimension kaj elekti la aktivan finpunkton redonas sep. Nevalida interna tranĉo estas rifuzata ĉe tiu finpunkto. Ĉe la alia, kie la flanko forestas, la ĉapo redonas sep.
 
 === Etpaŝa plenumado de rekursiaj ordinaraj tranĉoj
 
@@ -70,7 +70,7 @@ La plenumprocezo prokrastas ĉiun preparon de fonta esprimo je unu paŝo. Sukces
 
 *Pruvo.* La buĝeto de redonota valoro estas unu. Prokrastita preparo aldonas unu. Por grafeo kun $n$ nodoj sumu $n+2$ kaj la buĝeton de la daŭrigo elektita per ĝia kanona radiko. Dum grafea plenumo anstataŭigu $n+2$ per la nombro de atendantaj nodoj kaj unu revena paŝo. La finita memoro havas la kanonan radikon, do la efektiva legado elektas daŭrigon kun la sama buĝeto. Ĉiu transiro konsumas unu. La rezulto estas invarianta laŭ transiroj kaj ĉiu fina stato estas redonita valoro, do la vojoj kuniĝas tie kaj konsumas la saman plenan buĝeton. Reciproka indukto laŭ esprimoj, flankoj kaj punktaj branĉoj komparas ĉi tiun tradukon kun rekursia taksado. Kartoj estas traktataj laŭ sia lista ordo, kaj la tranĉkorpo estas preparata post legado de la argumenta grafeo. La rekursia komparo donas rektan inferon kaj la ekvacion por signohava substituo. $square$
 
-En `CubicalRecursiveOpenCutMachine` ambaŭ finpunktoj de gardita flanko kun interna tranĉo redonas sep. Ĉe la aktiva finpunkto la plenumo bezonas pli da paŝoj. Nevalida interna tranĉo tie estas rifuzata. Ĉe la neaktiva finpunkto la ĉapo ankoraŭ redonas sep.
+Oni ambaŭ finpunktoj de gardita flanko kun interna tranĉo redonas sep. Ĉe la aktiva finpunkto la plenumo bezonas pli da paŝoj. Nevalida interna tranĉo tie estas rifuzata. Ĉe la neaktiva finpunkto la ĉapo ankoraŭ redonas sep.
 
 === Interplektita plenumado de sendependaj premisoj
 
@@ -82,7 +82,7 @@ Duargumenta regulo preparas ambaŭ premisojn sendepende. Komponado faras same po
 
 Du fontaj terminoj konsentas pri akcepto kaj interpretita elemento en ĉiu medio ĉe ĉiu signohava provo ĝuste kiam iliaj interplektitaj plenumoj povas kuniĝi en ĉiu tia medio ĉe tia provo. Unudirekte ambaŭ partaj plenumoj atingas la saman redonitan valoron. Alidirekte rezultinvarianco sur ĉiu vojo al komuna stato donas egalecon de observoj. Tio validas precipe por la ekvacioj de miksita substituo supre.
 
-La ekzemplo en `CubicalParallelOpenCutMachine` havas ordinarajn tranĉojn en la ĉapo kaj en gardita flanko. La du eblaj unuaj paŝoj donas malsamajn sekvajn statojn. Post paŝo de la alia branĉo ili kuniĝas. Ambaŭ finpunktoj redonas sep, kun pliaj paŝoj ĉe la aktiva flanko.
+La ekzemplo havas ordinarajn tranĉojn en la ĉapo kaj en gardita flanko. La du eblaj unuaj paŝoj donas malsamajn sekvajn statojn. Post paŝo de la alia branĉo ili kuniĝas. Ambaŭ finpunktoj redonas sep, kun pliaj paŝoj ĉe la aktiva flanko.
 
 === Transporto de la strikta fonta tranĉo
 
@@ -100,7 +100,7 @@ La strikta ĉefa kuntiro validas en ĉiu esprima kunteksto, inkluzive de ambaŭ 
 
 La ĉefa observa ekvacio kaj kunteksta kongrueco konservas observojn laŭ tuta vojo. Tial la du sentranĉaj posteuloj havas la observojn de la origina esprimo, kaj iliaj plenumoj kuniĝas laŭ la plenumteoremo. Por transporti kuntekstan paŝon laŭ miksita substituo, induktu laŭ ĝia pozicio, levante la substituon sub ordinara tranĉligilo aŭ kompona koordinato. Ĉe la ĉefa pozicio uzu la antaŭan restaĵan ekvacion por ricevi efektivan celan paŝon kun la postulata observo. $square$
 
-La ekzemplo en `CubicalOpenSourceCutReduction` forigas tranĉojn en ĉapo kaj en nestita gardita sistemo. Unu tranĉo legas sian variablon dufoje. La sentranĉa esprimo redonas sep. Nevalida neuzata argumento plu estas rifuzata post normaligo.
+La ekzemplo forigas tranĉojn en ĉapo kaj en nestita gardita sistemo. Unu tranĉo legas sian variablon dufoje. La sentranĉa esprimo redonas sep. Nevalida neuzata argumento plu estas rifuzata post normaligo.
 
 === Duobligo de argumentaj reduktoj
 
@@ -114,9 +114,9 @@ Malfermita esprimo estas strikta ĉi tie kiam ĉiu enigita fermita esprimo kaj �
 
 Por striktaj anstataŭaĵoj, malfortigo sekvata de levita mapo kaj ekstera mapo sekvata de malfortigo liveras la saman skribitan sintakson. La du kunmetitaj kubaj mapoj estas laŭvorte egalaj, kaj strikta kunmeto identigas iliajn du efektivigojn. Ĉe ordinara tranĉa ligilo oni uzas la laŭvortan leĝon de leksika renomado. Indukto donas la laŭvortan komutadon de ordinara substituo kaj signohava reindico. Ĉiu kunteksta fonta paŝo kaj finia vojo de la strikta fragmento transportiĝas laŭvorte per signohava reindico aŭ ordinara substituo per striktaj terminoj.
 
-Kiam ĉefa tranĉo interkovras redukton en la argumento, kopiu la transportitan argumentan vojon en ĉiun ligitan aperon. Kiam ĝi interkovras paŝon en la korpo, apliku al tiu paŝo la laŭvortan substituan teoremon. Ambaŭ procedoj atingas la saman skribitan striktan reduktaĵon. `CubicalOpenSourceStrictAction` kontrolas ambaŭ kazojn per efektivaj paŝoj tra flanko de komponado.
+Kiam ĉefa tranĉo interkovras redukton en la argumento, kopiu la transportitan argumentan vojon en ĉiun ligitan aperon. Kiam ĝi interkovras paŝon en la korpo, apliku al tiu paŝo la laŭvortan substituan teoremon. Ambaŭ procedoj atingas la saman skribitan striktan reduktaĵon. Oni kontrolas ambaŭ kazojn per efektivaj paŝoj tra flanko de komponado.
 
-*Teoremo.* Ordinaraj fontaj tranĉkuntiroj de striktaj terminoj estas litere konfluecaj, kaj sentranĉa normala formo estas unika kiel skribita sintakso. Por loka forkiĝo, induktu laŭ la du kuntekstaj pozicioj. Paŝoj en apartaj subtermoj interŝanĝiĝas per la alia kuntiro. Du paŝoj en la sama subtermo kuniĝas per indukto antaŭ rekonstruo de la kunteksto. La du ĉefaj interkovroj estas la jam traktitaj argumenta kaj korpa kazoj. La indukto inkluzivas flankojn kaj punktajn branĉojn. Ĉar ĉiu kuntiro konservas striktecon, la strikta subtipo heredas la bonfundecon de la fonta rilato. La lemo de Newman donas komunan skribitan redukton por ajnaj du vojoj. Se ambaŭ finpunktoj estas sentranĉaj, ili egalas al tiu redukto. $square$ La formala pruvo troviĝas en `CubicalOpenSourceStrictConfluence`.
+*Teoremo.* Ordinaraj fontaj tranĉkuntiroj de striktaj terminoj estas litere konfluecaj, kaj sentranĉa normala formo estas unika kiel skribita sintakso. Por loka forkiĝo, induktu laŭ la du kuntekstaj pozicioj. Paŝoj en apartaj subtermoj interŝanĝiĝas per la alia kuntiro. Du paŝoj en la sama subtermo kuniĝas per indukto antaŭ rekonstruo de la kunteksto. La du ĉefaj interkovroj estas la jam traktitaj argumenta kaj korpa kazoj. La indukto inkluzivas flankojn kaj punktajn branĉojn. Ĉar ĉiu kuntiro konservas striktecon, la strikta subtipo heredas la bonfundecon de la fonta rilato. La lemo de Newman donas komunan skribitan redukton por ajnaj du vojoj. Se ambaŭ finpunktoj estas sentranĉaj, ili egalas al tiu redukto. $square$
 
 === Fonta normaligo kun kontrolita kuba relegado <cubical-source-checked-readback>
 
@@ -126,7 +126,7 @@ Elektilo trairas fontan esprimon kun malplena ordinara medio. Ĝi liveras fermit
 
 *Pruvo.* La unua koordinato de la leksikografia mezuro estas la ordinara tranĉpezo. La dua nombras la netrivialajn fontajn nodojn, kun nul por jam legitaj atomoj kaj variabloj. Ordinara kuntiro malpliigas la unuan koordinaton. Ĉefa relego nuligas pozitivan kontribuon al la dua kaj la tranĉpezon ĉe tiu pozicio. En kunteksto la dua strikte malkreskas per adicio. La unua konservas malpliiĝon per monotoneco de la korpa pezo laŭ la asignita argumentpezo. Ĉiu paŝo do malpliigas la paron. La serĉo vizitas ĉiun permesitan pozicion en la skribita sintakso kaj preterlasas lokan relegon kiam elekto aŭ kontrolo malsukcesas. Malplena rezulto atestas finan staton. Rekursio laŭ la malkreskanta paro donas la normaligilon. La ekvacioj de relego kaj strikta tranĉo ambaŭ konservas observojn en ĉiuj kuntekstoj. Indukto laŭ vojoj kaj la plenumteoremo komparas la finterminojn kaj plenumojn. $square$
 
-En `CubicalOpenSourceComputationNormalizer`, tranĉo kopias argumenton kalkulitan per registrita komponado. Relegi la argumenton unue aŭ kuntiri la tranĉon unue kondukas al la sama koda atomo por sep. La plenumebla normaligilo atingas tiun atomon.
+Ekzemple, tranĉo kopias argumenton kalkulitan per registrita komponado. Relegi la argumenton unue aŭ kuntiri la tranĉon unue kondukas al la sama koda atomo por sep. La plenumebla normaligilo atingas tiun atomon.
 
 === Specialigo laŭ parta ordinara medio <cubical-open-source-specialization>
 
@@ -136,13 +136,13 @@ Fiksu tipitan partan asignon de ordinaraj kalkuloj kaj kompletigu la ceterajn er
 
 *Pruvo.* Instancigi la substituon en la kompletiga medio donas la kompletigitan medion ero post ero. Kunfandiĝo de substituoj kaj konservado laŭ la atestita fonta vojo donas la saman akcepton kaj efektivan elementon. Erona observa kongrueco permesas egalobservajn reprezentojn por la konataj eroj. La enmeto okazas unufoje. Poste la dukomponanta mezuro strikte malkreskas, do ĉiuj kuntekstaj plenumordoj finiĝas. Observinvarianco laŭ la vojoj identigas la finajn observojn. Kompletigi la kombinitan asignon strikte egalas al sinsekva kompletigo. Signohava retiriĝo komutas kun kompletigo kaj kun reindeksado de la anstataŭaĵoj. Por sendependa cela medio uzu la miksan interŝanĝon, kaj por normaligita restaĵo la teoremon pri signohavaj observoj. $square$
 
-En `CubicalOpenSourceSpecialization`, konata ero liveras sep al gardita komponado. Specialigo anstataŭigas la komponadon per koda atomo kaj retenas la alian variablon. Asigni tri aŭ dek du al tiu variablo donas dek aŭ dek naŭ. Dua specialigo enmetanta tri ankaŭ donas dek.
+Ekzemple, konata ero liveras sep al gardita komponado. Specialigo anstataŭigas la komponadon per koda atomo kaj retenas la alian variablon. Asigni tri aŭ dek du al tiu variablo donas dek aŭ dek naŭ. Dua specialigo enmetanta tri ankaŭ donas dek.
 
 === Relegado post signohava tiro
 
 Sukcese elektita fermita kalkulo povas esti tirita antaŭ taksado. Ĉe la celkubo, la sendepende liverita ordinara medio devas kongrui nur kun la tiritaj asignoj de la parta medio, laŭ interpretitaj observoj ĉe ĉiu provo. La elektita kalkulo tiam kongruas kun la efektiva instancigo. Indukto laŭ la elektilo pruvas la komparon. En tranĉo la kontrolita argumento liveras la respondan novan ordinaran eron. Sur flanko, malfortigo antaŭ la levita mapo kaj malfortigo post la ekstera mapo donas la saman kunmetitan provon.
 
-Kontrolita relegado do liveras la restrikton de la fonta elemento, kaj kunteksta relegado konservas tiun observon en ajna celmedio. Kun la transporto de fontaj tranĉoj tio komparas tutajn kalkulvojojn. Specialigo kaj normaliĝo antaŭ signohava tiro donas la samajn observojn kiel tiro de la asignoj antaŭ specialigo kaj normaliĝo. En `CubicalOpenSourceReadbackPull` la asignita kalkulo legas ok, sed neasignita celero disponeblas nur ĉe unu finpunkto. Neniu fontmedio kongruas kun tiu celmedio laŭ la tiro. Ambaŭ procedoj liveras dek tri ĉe la difinita finpunkto kaj rifuzas ĉe la alia.
+Kontrolita relegado do liveras la restrikton de la fonta elemento, kaj kunteksta relegado konservas tiun observon en ajna celmedio. Kun la transporto de fontaj tranĉoj tio komparas tutajn kalkulvojojn. Specialigo kaj normaliĝo antaŭ signohava tiro donas la samajn observojn kiel tiro de la asignoj antaŭ specialigo kaj normaliĝo. Oni la asignita kalkulo legas ok, sed neasignita celero disponeblas nur ĉe unu finpunkto. Neniu fontmedio kongruas kun tiu celmedio laŭ la tiro. Ambaŭ procedoj liveras dek tri ĉe la difinita finpunkto kaj rifuzas ĉe la alia.
 
 === Kanonaj normalaj atomoj en nur-dimensiaj kuntekstoj <cubical-dimension-only-canonical>
 
@@ -152,7 +152,7 @@ Prenu malplenan ordinaran kuntekston kun arbitraj dimensiaj nomoj. Supozu, ke la
 
 *Pruvo.* Elekto estas totala en malplena ordinara kunteksto. Pli ĝenerale, se ĉiu ordinara ero disponeblas, tiu eco restas post malfortigo de flanko kaj etendo per elektita tranĉargumento. Struktura elekto do sukcesas kaj liveras la efektivan instancigon. Relego ĉe la identeco estas la fonta kontrolo. Akcepto restas laŭ ĉiu vojo, do fina termino kun pozitiva relegogrando havus radikan relegon. La sola nulgranda formo en malplena ordinara kunteksto estas koda atomo. Ĝia identeca observo estas la interpretita elemento, kaj la aliaj observoj estas ĝiaj restriktoj. La denaska koda testo sur la normalaj atomoj do decidas egalecon ĉe ĉiuj provoj. Fideleco identigas la atomajn kodojn kaj donas literan kuniĝon. Por signohava reindeksado la teoremo pri retiriĝo de relego donas samajn finpunktajn observojn. Stabileco de kontrolo donas akcepton ĉe la celo kaj la sama fina argumento donas literan kuniĝon. La cela normala kodo estas la renomita fonta normala kodo per komparo de iliaj interpretitaj elementoj. $square$
 
-`CubicalClosedSourceCanonical` kontrolas garditan naturan skatolon kaj ordinaran tranĉon uzantan ĝin per plenumebla normaligo. Ĝi pruvas fidelecon de dimensidependaj verticaj kodoj kaj de registritaj dependaj funkciotabeloj, kies relevilo ricevas la originan tabelon el la efektiva sekcio. La vertica ekzemplo donas la litere renomitan kodon post inversigo.
+Oni kontrolas garditan naturan skatolon kaj ordinaran tranĉon uzantan ĝin per plenumebla normaligo. Ĝi pruvas fidelecon de dimensidependaj verticaj kodoj kaj de registritaj dependaj funkciotabeloj, kies relevilo ricevas la originan tabelon el la efektiva sekcio. La vertica ekzemplo donas la litere renomitan kodon post inversigo.
 
 === Ordinara subteno de fonta elekto <cubical-ordinary-source-support>
 
@@ -160,13 +160,13 @@ Marku ĉiun ordinaran variablon kiel disponeblan aŭ mankantan. Variablo postula
 
 *Pruvo.* Induktu reciproke laŭ esprimoj, flankoj kaj punktaj branĉoj. Malfortigo movas disponeblajn valorojn al alia kubo kaj konservas la markojn. Elektita tranĉargumento donas disponeblan eron al la korpo. La sama indukto donas konservadon de la testo sub signohava reindeksado kaj la regulon por samtempa substituo, en kiu ĉiu fonta marko fariĝas la testo de sia anstataŭaĵo. Ĉe strikta ĉefa tranĉo ambaŭ flankoj malsukcesas se mankas la argumento. Disponebla argumento donas al la korpo ĝuste la markon uzitan ĉe la ligilo. Kontrolita relego anstataŭigas kalkulon subtenatan en la malplena asigno per atomo, tial ambaŭ flankoj estas subtenataj en ĉiu asigno. Tiuj ekvacioj validas laŭ ĉiu kunteksta vojo. Enmeti partan asignon igas la teston uzi la union de la konataj lokoj kaj la cetera havebleco. Posta normaligo konservas ĝuste tiun teston. $square$
 
-`CubicalOpenSourceSupport` kontrolas ĉi tiujn ekvaciojn, kiuj dependas de havebleco kaj ne de la elektitaj kodoj.
+Oni kontrolas ĉi tiujn ekvaciojn, kiuj dependas de havebleco kaj ne de la elektitaj kodoj.
 
 === Laŭvorta transporto de fidela relegado
 
 Supoze ke egaleco de efektivaj elementoj en la celfamilio reflektas literan egalecon de kodoj. La tirita elektilo plu sukcesas laŭ la teoremo pri ordinara subteno. Komparu rekte la du elektitajn kalkulojn sub partaj asignoj. Ĉe variablo komparu nur la legitajn erojn. Ĉe tranĉo etendu la asignojn per la elektitaj argumentoj. Ĉe flanko la levita signohava mapo komutas kun malfortigo. La elektitaj kalkuloj havas egalajn kontrolitajn interpretojn ĉe ĉiu provo. Fideleco identigas la celkodon kun la skribita restrikto de la fonta kodo.
 
-Koordinata substituo konservas la skribitan relegograndon. Kunteksta relego plu estas efektiva paŝo kiam la rezultfamilioj estas fidelaj en siaj celaj dimensioj. Flanko uzas la kondiĉon je unu dimensio pli alta. `CubicalOpenSourceReadbackLiteral` kontrolas paŝon tra kaj tranĉo kaj flanka ligilo en la familio de verticaj etikedoj. Inversigo kaj posta finpunkta restrikto faras la liberan etikedon konstante vera.
+Koordinata substituo konservas la skribitan relegograndon. Kunteksta relego plu estas efektiva paŝo kiam la rezultfamilioj estas fidelaj en siaj celaj dimensioj. Flanko uzas la kondiĉon je unu dimensio pli alta. Oni kontrolas paŝon tra kaj tranĉo kaj flanka ligilo en la familio de verticaj etikedoj. Inversigo kaj posta finpunkta restrikto faras la liberan etikedon konstante vera.
 
 
 === Litera kuniĝo ĉe legebla radiko <cubical-readable-source-peaks>
@@ -175,7 +175,7 @@ Supozu, ke fonta esprimo sukcese relegiĝas ĉe sia identeca kubo kaj ke ĝiaj r
 
 *Pruvo.* Komparu la laŭvolajn elektojn sub rilataj partaj asignoj. Ambaŭ malsukcesas aŭ elektas terminojn kun la sama kontrolita formo ĉe ĉiu signohava provo. Ordinara substituo konservas la komparon kiam ĉiu anstataŭaĵo elektas rilatan rezulton. Ĉe tranĉo oni etendas la asignojn per la rilataj argumentoj; ĉe flanko la signohava komparo pravigas komunan malfortigon. Tio donas konservadon por la ĉefa tranĉo kaj ĝia kunteksta fermo. Por ĉefa relego, sukceso sub la malplena asigno persistas sub ĉiu parta etendo, kaj la restrikto de la kontrolita kodo donas la saman observon. Kunmetu la komparojn kaj uzu fidelecon por litera egaleco de la laŭvolaj relegoj. Pozitivgranda finpunkto kuntiriĝas al la atomo. Ĉe nula grando la sukcesa fermita elekto jam devigas atomon kun la sama kodo per fideleco. $square$
 
-Sub siaj kodaj kondiĉoj ambaŭ specoj de fonta paŝo transportiĝas litere laŭ signohava substituo. En la Lean-ekzemplo, relegi garditan argumenton unue aŭ kuntiri la tranĉon unue donas la saman literan atomon en nemalplena ordinara kunteksto.
+Sub siaj kodaj kondiĉoj ambaŭ specoj de fonta paŝo transportiĝas litere laŭ signohava substituo. En la ekzemplo, relegi garditan argumenton unue aŭ kuntiri la tranĉon unue donas la saman literan atomon en nemalplena ordinara kunteksto.
 
 === Litera konflueco de miksitaj fontaj kalkuloj <cubical-mixed-source-confluence>
 
@@ -189,13 +189,13 @@ Kiam la argumento faras relegon, transportu tiun paŝon laŭ ĉiu orda serio de 
 
 En la ceteraj okazoj paŝoj en apartaj partoj komutas, kaj en la sama parto la indukta hipotezo kunigas ilin antaŭ rekonstruo de la kunteksto. Ambaŭ specoj de paŝo konservas la striktan agon kaj ĉiudimensian fidelecon. Por nova koda atomo, la du renomaj vojoj interpretas la saman restriktitan elementon kaj do litere egalas. La leksikografia mezuro donas fortan normaligon en la konservata subtipo. La lemo de Newman donas literan konfluecon kaj unikecon de finterminoj. $square$
 
-`CubicalOpenSourceReadbackSubstitution` kontrolas la korpan interkovron kaj `CubicalOpenSourceReadbackDuplication` la argumentan. La malferma ekzemplo de `CubicalOpenSourceMixedConfluence` enhavas liberan ordinaran variablon, do fermita elekto ĉe la radiko estas neebla. La gardita argumento povas esti unue relegita aŭ unue kopiita per la ĉefa tranĉo. La du efektivaj vojoj litere kuniĝas, kaj atribui dek unu al la variablo redonas dek unu.
+Oni kontrolas la korpan kaj argumentan interkovrojn. La malferma ekzemplo enhavas liberan ordinaran variablon, do fermita elekto ĉe la radiko estas neebla. La gardita argumento povas esti unue relegita aŭ unue kopiita per la ĉefa tranĉo. La du efektivaj vojoj litere kuniĝas, kaj atribui dek unu al la variablo redonas dek unu.
 
 === Laŭvorta normaliĝo sub miksaj agoj
 
 Estu la fonta termo strikta kaj fidela, kaj la ordinara anstataŭtabelo konservu tiujn kondiĉojn. Ĉiu fonta vojo de tranĉoj kaj relegoj transportiĝas al efektiva vojo per la miksa ago. Apliku al ĉiu paŝo unue la literan signohavan transporton, poste la literan ordinaran substituon.
 
-Skribitaj miksaj agoj kunmetiĝas litere sur striktaj terminoj. Normaliĝo antaŭ ago aŭ inter sinsekvaj agoj donas la saman finan skribitan normalan formon kiel apliki la miksan kunmetaĵon kaj normaliĝi unufoje. La transportita vojo atingas la mezformon post la ago. Etendu ĝin al fina esprimo kaj apliku la literan unikecon de normalaj formoj. En `CubicalOpenSourceNormalizedAction`, inversigo kaj finpunkta restrikto agas sur gardita tranĉo dum la ordinara kunteksto ŝanĝiĝas de unu variablo al du kaj poste al nul. Ambaŭ vojoj donas la saman skribitan normalan formon, kiu liveras dek unu.
+Skribitaj miksaj agoj kunmetiĝas litere sur striktaj terminoj. Normaliĝo antaŭ ago aŭ inter sinsekvaj agoj donas la saman finan skribitan normalan formon kiel apliki la miksan kunmetaĵon kaj normaliĝi unufoje. La transportita vojo atingas la mezformon post la ago. Etendu ĝin al fina esprimo kaj apliku la literan unikecon de normalaj formoj. Ekzemple, inversigo kaj finpunkta restrikto agas sur gardita tranĉo dum la ordinara kunteksto ŝanĝiĝas de unu variablo al du kaj poste al nul. Ambaŭ vojoj donas la saman skribitan normalan formon, kiu liveras dek unu.
 
 === Fidela kvociento de registrita malferma fonto <cubical-faithful-open-quotient>
 
@@ -207,7 +207,7 @@ Por ĉiu kodlingvo ĉe ĉiu kubo, identigu kodojn se ili prezentas la saman efek
 
 Unuargumenta regulo transportiĝas per sia efektiva natura mapo. Por duargumenta regulo, kontrolo kaj konstruo sur reprezentantoj estas sendependaj de la elekto pro egaleco de efektivaj argumentoj kaj ilia valideca kriterio. Tio transportas skribitajn terminojn kaj ordinarajn mediojn. Konservita folio fariĝas koda atomo por la sama elemento. La sintakso retenas komponadon, garditajn sistemojn, variablojn kaj tranĉojn. Indukto laŭ signohava karta preparado montras konservadon de finiaj kartoj, vicaj testoj kaj elektita punkta vico, kun rezultkodoj anstataŭigitaj per siaj klasoj. Ordinara instancigo komutas kun kvocientado, inkluzive de malfortigo ĉe flanko kaj etendo de medio ĉe tranĉo. Tio donas la kontrolan ekvacion. Struktura indukto kaj la litera kunmeto de la kvocientaj kodoj donas striktecon. Kun fidelaj klasoj validas la hipotezoj de miksita fonta konflueco. $square$
 
-`CubicalFaithfulOpenInference` kontrolas malferman garditan programon kun ordinara tranĉo kaj registrita duargumenta regulo. En la fidela prezento la plenumoj antaŭ kaj post normaligo donas la saman efektivan valoron ĉe la elektita finpunkto.
+Oni kontrolas malferman garditan programon kun ordinara tranĉo kaj registrita duargumenta regulo. En la fidela prezento la plenumoj antaŭ kaj post normaligo donas la saman efektivan valoron ĉe la elektita finpunkto.
 
 === Transporto kaj reflekto de fontaj reduktoj <cubical-faithful-source-simulation>
 
@@ -219,7 +219,7 @@ Kvocientado litere komutas kun leksika renomado, ordinara substituo kaj signohav
 
 Kvocienti miksitan agon egalas al la ago de la kvocientita substituo. La litera miksa transporto do movas la kvocientitan vojon al la fina kunteksto. Reflekti ĝin donas efektivan fontan vojon post la origina substituo. Ĝia finpunkto havas la saman kvocientigon kiel la miksita substituo de la origina finpunkto.
 
-`CubicalFaithfulSourceSimulation` kontrolas ĉi tiujn vojojn kaj finterminojn por la tuta registrita malferma sintakso.
+Oni kontrolas ĉi tiujn vojojn kaj finterminojn por la tuta registrita malferma sintakso.
 
 === Tranĉelimino sur la klasoj de fontaj esprimoj <cubical-faithful-class-cut-elimination>
 

@@ -1,0 +1,9 @@
+import SyntacticCwFHoTTJudgmentalUnpaddedLowCompression
+import SyntacticCwFHammockUnpaddedLowReadback
+
+namespace SyntacticCwF.HoTTComprehension.Judgmental.LowCompression.Unpadded
+
+abbrev shortSigns_word := SyntacticCwF.Hammock.LowCompression.UnpaddedCharts.shortSigns_word
+abbrev longSigns_word := SyntacticCwF.Hammock.LowCompression.UnpaddedCharts.longSigns_word
+
+end SyntacticCwF.HoTTComprehension.Judgmental.LowCompression.Unpadded

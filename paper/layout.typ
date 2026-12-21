@@ -1,6 +1,7 @@
 #import "@preview/clean-math-paper:0.2.8": template, page-args, text-args-title, text-args-authors
 
 #let author = (name: "Amamiya Miu", email: "k737566@gmail.com")
+#let manuscript-date = datetime(year: 2026, month: 12, day: 21)
 #let heading-color = rgb("#374CA9")
 #let link-color = rgb("#008002")
 
@@ -36,7 +37,7 @@
     ],
     authors: (author,),
     authors-style: "per-author",
-    date: sys.inputs.at("paper-date", default: none),
+    date: manuscript-date.display("[year]-[month]-[day]"),
     abstract: if abstract == none { none } else { text(font: fonts, abstract) },
     lang: locale,
     translations: (abstract: text(font: fonts, front-matter.at("abstract-label", default: [Abstract]))),
@@ -50,6 +51,7 @@
 
   set document(
     title: front-matter.at("document-title", default: front-matter.title),
+    date: manuscript-date,
     description: [The original manuscript is dedicated under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).],
     keywords: front-matter.at("keywords", default: ("HoTT", "sequent calculus", "GMZ", "cubical type theory")),
   )
